@@ -98,6 +98,30 @@ button:not(:disabled), a { cursor: pointer; }
 .scope-onboarding { border-top-color: var(--cloud-periwinkle); }
 .scope-onboarding > div { border-color: var(--line); }
 .scope-onboarding i { background: #93aabd; }
+.scope-lambda-stages { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; border-block: 1px solid var(--line); }
+.scope-lambda-stages > span { display: flex; align-items: center; justify-content: center; padding: .85rem .25rem; font-size: .75rem; text-align: center; overflow-wrap: anywhere; }
+.scope-lambda-stages > span + span { border-left: 1px solid var(--line); }
+.scope-service-note { margin-top: .8rem; color: var(--ink-muted); font-size: .75rem; line-height: 1.7; text-align: center; }
+.scope-foundations { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem 1.25rem; width: 100%; margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--line); font-size: .75rem; }
+.scope-connector-catalog { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; gap: .65rem 1rem; font-size: .75rem; line-height: 1.5; text-align: center; }
+.scope-connector-catalog > span:last-child { grid-column: 1 / -1; }
+.scope-boundary { display: flex; align-items: center; justify-content: center; gap: .5rem; width: 100%; margin-block: 1.5rem; padding-block: .75rem; border-block: 1px dashed var(--ink-muted); font-size: .8125rem; }
+.supporting-work { margin-top: 4.5rem; }
+.supporting-projects { margin-top: 2rem; }
+.supporting-project { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 2rem; padding-block: 2rem; border-top: 1px solid var(--line); }
+.supporting-project > .text-link { min-height: 44px; }
+.project-tools { margin-top: .75rem; font-size: .875rem; line-height: 1.7; }
+.project-tools > li + li { margin-top: .6rem; }
+.case-study-details { margin-top: 1.5rem; }
+.case-study-details > section { padding-block: 1.5rem; border-top: 1px solid var(--line); }
+.case-study-items { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem 2rem; margin-top: 1.25rem; padding-left: 1.25rem; list-style: disc; color: var(--ink-muted); line-height: 1.7; }
+@media (max-width: 767px) {
+  .supporting-project { grid-template-columns: 1fr; gap: .75rem; }
+  .supporting-work { margin-top: 3rem; }
+}
+@media (max-width: 374px) {
+  .case-study-items { grid-template-columns: 1fr; }
+}
 .customer-first-section { background: linear-gradient(120deg, var(--surface-blue), var(--surface-lilac)); color: var(--ink); padding-block: 4.5rem; }
 .customer-first-section .eyebrow, .customer-first-quote a, .customer-first-copy, .customer-first-quote figcaption, .customer-first-quote figcaption > span { color: var(--ink-muted); }
 .customer-first-quote { border-color: var(--cloud-periwinkle); }
