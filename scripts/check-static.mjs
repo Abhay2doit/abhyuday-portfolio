@@ -49,8 +49,8 @@ const mainFiles = entryFiles("index.html");
 const sceneFiles = entryFiles("ribbon-scene.html");
 assert(!mainFiles.has(manifest["ribbon-scene.html"].file), "3D scene must remain a separate entry");
 assert(!home.includes("<iframe"), "Initial HTML must use the static artwork without loading an iframe");
-for (const label of ["How I work", "Discover", "Build", "Validate", "Roll out"]) {
-  assert(home.includes(label), `Missing static delivery-loop content: ${label}`);
+for (const label of ["Forward-Deployed Engineer", "Context", "Focus", "Structure", "Validate", "Connect"]) {
+  assert(home.includes(label), `Missing static particle-story content: ${label}`);
 }
 assert((await readFile("dist/ribbon-scene.html", "utf8")).includes('name="robots" content="noindex, nofollow"'));
 const gzipBytes = async (files) => (await Promise.all([...files].map(async (file) => gzipSync(await readFile(path.join("dist", file))).length))).reduce((sum, size) => sum + size, 0);

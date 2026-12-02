@@ -364,3 +364,134 @@
   .tools-window { overflow-x: auto; mask-image: none; }
   .tools-group[aria-hidden="true"], .marquee-toggle { display: none; }
 }
+
+/* Local particle study: one collection of dots, reshaped by native page scroll. */
+.particle-story { --particle-progress: 0; position: relative; height: 360svh; background: #f5f6fb; border-bottom: 1px solid hsl(var(--border)); }
+.particle-sticky { position: sticky; top: 81px; height: calc(100svh - 81px); min-height: 570px; overflow: clip; }
+.particle-layout { display: grid; grid-template-columns: minmax(0, .88fr) minmax(0, 1.35fr); grid-template-rows: minmax(0, 1fr) auto; align-items: center; gap: 0 3rem; height: 100%; }
+.particle-intro { position: relative; z-index: 2; padding-block: 2rem; }
+.particle-intro h1 { margin-top: 1.65rem; font-size: clamp(2.6rem, 4.2vw, 4.5rem); line-height: 1.05; font-weight: 500; letter-spacing: -.065em; }
+.particle-intro h1 > span { color: hsl(var(--primary)); }
+.particle-bio { max-width: 28rem; margin-top: 1.6rem; color: hsl(var(--muted-foreground)); font-size: 1rem; line-height: 1.85; }
+.particle-intro .hero-actions { gap: 1rem 1.4rem; }
+.particle-intro .hero-location { margin-top: 1.5rem; }
+.particle-visual { min-width: 0; position: relative; align-self: center; }
+.particle-visual-heading { display: flex; justify-content: space-between; align-items: center; gap: .5rem; padding-top: 1rem; color: #626d87; font-size: .75rem; }
+.particle-visual-heading > span { font-family: 'JetBrains Mono', monospace; font-size: .6875rem; letter-spacing: .04em; text-transform: uppercase; }
+.particle-visual-heading button { border: 1px solid #ccd3e7; border-radius: 2px; padding: .4rem .65rem; color: #344884; background: #f5f6fb; }
+.particle-visual-heading button:hover, .particle-visual-heading button[aria-pressed="true"] { background: #e5eaf9; }
+.particle-canvas-stage { position: relative; width: 100%; height: clamp(275px, 41vh, 470px); touch-action: pan-y; }
+.particle-canvas-stage canvas, .particle-poster { position: absolute; inset: 0; width: 100%; height: 100%; }
+.particle-canvas-stage canvas { opacity: 0; transition: opacity 300ms ease; }
+.particle-canvas-stage[data-ready="true"] canvas { opacity: 1; }
+.particle-canvas-stage[data-ready="true"] .particle-poster { opacity: 0; }
+.particle-poster { transition: opacity 300ms ease; }
+.particle-caption { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; min-height: 108px; padding-block: 1rem 0; border-top: 1px solid #d3daec; }
+.particle-chapter-copy { max-width: 28rem; animation: chapter-enter 350ms ease both; }
+.particle-chapter-copy > p { margin-bottom: .5rem; font-family: 'Space Grotesk', sans-serif; color: #19294f; font-size: 1.15rem; font-weight: 500; letter-spacing: -.025em; }
+.particle-chapter-copy > span { display: block; color: #606c87; font-size: .875rem; line-height: 1.7; }
+.particle-form-label { padding-top: .15rem; font-family: 'JetBrains Mono', monospace; font-size: .6875rem; color: #7380a1; }
+.particle-art-note { margin-top: .5rem; font-size: .6875rem; color: #7380a1; }
+.particle-navigation { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; border-top: 1px solid #d3daec; padding-block: 1.1rem; position: relative; }
+.particle-navigation::before { content: ''; position: absolute; left: 0; top: -1px; width: calc(var(--particle-progress) * 100%); height: 2px; background: hsl(var(--primary)); }
+.particle-scroll-hint { display: flex; align-items: center; gap: .7rem; color: #65718c; font-size: .75rem; }
+.particle-scroll-hint > span { position: relative; width: 13px; height: 22px; border: 1px solid #a6b0cb; border-radius: 7px; }
+.particle-scroll-hint > span::after { content: ''; position: absolute; width: 2px; height: 5px; top: 4px; left: 4px; background: #5d70a8; }
+.particle-chapters { display: flex; align-items: center; justify-content: center; gap: 1rem; }
+.particle-chapters button { display: inline-flex; align-items: center; gap: .4rem; min-height: 36px; color: #707b94; font-size: .75rem; border-radius: 2px; transition: color 200ms ease; }
+.chapter-dot { width: 5px; height: 5px; border-radius: 50%; background: #b9c4df; transition: background 200ms ease, transform 200ms ease; }
+.particle-chapters button[aria-pressed="true"] { color: hsl(var(--primary)); }
+.particle-chapters button[aria-pressed="true"] .chapter-dot { background: hsl(var(--primary)); transform: scale(1.5); }
+.particle-skip { color: hsl(var(--primary)); text-decoration: underline; text-underline-offset: 4px; font-size: .75rem; }
+@keyframes chapter-enter { from { opacity: .3; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+@media (max-width: 1023px) {
+  .particle-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 0 1.5rem; }
+  .particle-intro h1 { font-size: clamp(2.2rem, 4.2vw, 3.8rem); }
+  .particle-scroll-hint { display: none; }
+  .particle-chapters { gap: 1rem; }
+  .particle-visual-heading > span { font-size: .625rem; }
+}
+@media (max-width: 767px) {
+  .particle-story { height: 330svh; }
+  .particle-sticky { min-height: 625px; }
+  .particle-layout { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr) auto; gap: 0; }
+  .particle-intro { padding-block: 1.5rem .7rem; }
+  .particle-intro .hero-role { font-size: .75rem; line-height: 1.5; }
+  .particle-intro .hero-role > span { display: inline; font-size: .6875rem; }
+  .particle-intro h1 { margin-top: .8rem; font-size: clamp(2rem, 6.3vw, 3.2rem); line-height: 1.08; }
+  .particle-title-break { display: none; }
+  .particle-intro h1 > span { display: inline; }
+  .particle-bio { font-size: .875rem; line-height: 1.65; margin-top: .7rem; }
+  .particle-intro .hero-actions { margin-top: 1rem; gap: .7rem 1.2rem; }
+  .particle-intro .hero-actions .action-link { font-size: .8125rem; padding: .65rem .9rem; }
+  .particle-intro .hero-actions .text-link { font-size: .8125rem; }
+  .particle-intro .hero-location { display: none; }
+  .particle-visual { width: 100%; align-self: center; }
+  .particle-visual-heading { padding-top: .2rem; }
+  .particle-canvas-stage { height: clamp(155px, 24svh, 270px); }
+  .particle-caption { min-height: 90px; padding-top: .7rem; }
+  .particle-chapter-copy > p { font-size: 1rem; margin-bottom: .35rem; }
+  .particle-chapter-copy > span { font-size: .75rem; line-height: 1.6; }
+  .particle-art-note { margin-top: .2rem; font-size: .625rem; }
+  .particle-navigation { gap: .5rem; padding-block: .65rem; justify-content: center; flex-wrap: wrap; }
+  .particle-chapters { width: 100%; justify-content: space-between; gap: .5rem; }
+  .particle-chapters button { gap: .3rem; font-size: .6875rem; min-height: 30px; }
+  .particle-skip { font-size: .6875rem; }
+}
+@media (max-width: 374px) {
+  .particle-intro .hero-role > span { display: block; }
+  .particle-intro h1 { font-size: 1.85rem; }
+  .particle-intro { padding-top: 1rem; }
+  .particle-bio { font-size: .8125rem; }
+  .particle-chapters button { font-size: .625rem; gap: .25rem; }
+  .particle-sticky { min-height: 635px; }
+}
+@media (max-height: 700px) and (min-width: 768px) {
+  .particle-intro { padding-block: 1rem; }
+  .particle-intro h1 { font-size: clamp(2.3rem, 3.8vw, 3.7rem); }
+  .particle-bio { margin-top: 1rem; }
+  .particle-intro .hero-actions { margin-top: 1.2rem; }
+  .particle-canvas-stage { height: 250px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .particle-story { height: auto; }
+  .particle-sticky { position: relative; top: 0; height: auto; min-height: 0; }
+  .particle-layout { min-height: calc(100svh - 81px); }
+  .particle-caption, .particle-chapter-copy { animation: none; }
+  .particle-scroll-hint { display: none; }
+  .particle-visual-heading button { display: none; }
+  .particle-canvas-stage canvas, .particle-poster { transition: none; }
+  .particle-visual { padding-block: 1rem; }
+}
+.particle-story[data-unavailable="true"] { height: auto; }
+.particle-story[data-unavailable="true"] .particle-sticky { position: relative; top: 0; height: auto; min-height: calc(100svh - 81px); }
+@media (max-width: 374px) {
+  .particle-canvas-stage { height: 150px; }
+  .particle-art-note { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+@media (max-height: 700px) and (max-width: 767px) {
+  .particle-story { height: 300svh; }
+  .particle-sticky { min-height: 0; }
+  .particle-intro { padding-top: .75rem; }
+  .particle-intro .hero-role > span, .particle-bio { display: none; }
+  .particle-intro h1 { font-size: 1.75rem; margin-top: .45rem; }
+  .particle-canvas-stage { height: 135px; }
+  .particle-chapter-copy > span { font-size: .6875rem; }
+  .particle-caption { min-height: 88px; }
+}
+@media (max-height: 550px) {
+  .particle-story { height: auto; }
+  .particle-sticky { position: relative; top: 0; height: auto; min-height: 0; }
+  .particle-layout { min-height: calc(100svh - 81px); }
+  .particle-scroll-hint { display: none; }
+  .particle-visual { padding-block: 1rem; }
+}
+.particle-story[data-unavailable="true"] .particle-chapters,
+.particle-story[data-unavailable="true"] .particle-visual-heading button,
+.particle-story[data-unavailable="true"] .particle-scroll-hint { display: none; }
+.particle-story[data-quiet="true"] .particle-chapter-copy { animation: none; }
+@media (max-height: 700px) and (max-width: 767px) {
+  .particle-canvas-stage { height: 150px; }
+  .particle-caption { min-height: 60px; }
+  .particle-chapter-copy > span { display: none; }
+}
