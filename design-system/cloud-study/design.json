@@ -1,0 +1,19 @@
+{
+  "name": "Cloud study",
+  "branch": "codex/scroll-particle-experiment",
+  "scope": "Local portfolio design experiment. No push or deployment.",
+  "direction": "Japanese-inspired minimal editorial layout with original hand-painted scenic artwork.",
+  "paletteFromUser": ["#B7E3FB", "#ABE0FD", "#B7CAFA", "#E4C3EA"],
+  "utilityColors": {"paper": "#FBFCFA", "ink": "#203647", "mutedInk": "#3D5361"},
+  "typography": {"headings": "Space Grotesk, regular", "body": "DM Sans", "technicalDetails": "JetBrains Mono"},
+  "motion": "Retain native scroll-driven particle morphs and a brief gathering entrance. Static states under reduced motion; no scroll hijacking.",
+  "artwork": "public/artwork/cloud-lake.jpg",
+  "artworkPrompt": "design-system/cloud-study/artwork-prompt.txt",
+  "guidance": {
+    "skill": "ui-ux-pro-max",
+    "source": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+    "queries": ["portfolio Japanese minimal scenic --design-system --variance 3 --motion 6 --density 2", "reduced motion scroll --domain ux", "useEffect cleanup --stack react"],
+    "applied": ["Minimalism & Swiss Style: spacious composition and high contrast", "Reuse semantic color tokens", "Keyboard focus and reachable controls", "Prefer reduced motion and static fallback", "Clean up React subscriptions and timers"],
+    "overrides": "The supplied palette and scenic direction take precedence over the skill's suggested monochrome/blue palette. Existing React 18 stack and canvas renderer are retained."
+  }
+}

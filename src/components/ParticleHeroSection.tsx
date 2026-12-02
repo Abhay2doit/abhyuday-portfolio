@@ -59,6 +59,7 @@ const ParticleHeroSection = () => {
     let width = 0, height = 0, displayedProgress = 0, frame = 0, disposed = false, visible = true;
     let previousTime = 0;
     let introStarted: number | undefined;
+    let palette = ["#28455d", "#45647e", "#7394ac"];
 
     const render = (time: number) => {
       frame = 0;
@@ -81,10 +82,10 @@ const ParticleHeroSection = () => {
       const radius = Math.max(.75, Math.min(2.05, width / 370));
       const influence = Math.min(115, width * .16);
 
-      for (let palette = 0; palette < 3; palette++) {
-        context.fillStyle = ["#3048d1", "#182e76", "#a6b5e9"][palette];
+      for (let color = 0; color < palette.length; color++) {
+        context.fillStyle = palette[color];
         context.beginPath();
-        for (let index = palette; index < PARTICLE_COUNT; index += 3) {
+        for (let index = color; index < PARTICLE_COUNT; index += palette.length) {
           const point = noMotion ? source[index] : morphPoint(source[index], destination[index], blend, index);
           const x = ((.08 + noise(index, 41) * .84) * (1 - gather) + point.x * gather) * width;
           const y = ((.08 + noise(index, 42) * .84) * (1 - gather) + point.y * gather) * height;
@@ -131,6 +132,8 @@ const ParticleHeroSection = () => {
       element.width = Math.round(width * ratio);
       element.height = Math.round(height * ratio);
       context.setTransform(ratio, 0, 0, ratio, 0, 0);
+      const style = getComputedStyle(stage);
+      palette = ["--particle-ink", "--particle-mid", "--particle-soft"].map((token, index) => style.getPropertyValue(token).trim() || palette[index]);
       readScroll();
       requestRender();
     };
@@ -204,6 +207,7 @@ const ParticleHeroSection = () => {
     <section ref={section} className="particle-story" data-unavailable={unavailable} data-quiet={quiet} aria-labelledby="intro-title">
       <noscript><style>{".particle-story{height:auto}.particle-sticky{position:relative;top:0;height:auto;min-height:calc(100svh - 81px)}.particle-chapters,.particle-visual-heading button,.particle-scroll-hint{display:none}"}</style></noscript>
       <div ref={sticky} className="particle-sticky">
+        <img className="particle-scenery" src={sitePath("/artwork/cloud-lake.jpg")} width="1672" height="941" alt="" aria-hidden="true" loading="eager" decoding="async" />
         <div className="container particle-layout mx-auto px-4 md:px-8">
           <div className="particle-intro">
             <p className="hero-role">Forward-Deployed Engineer <span>/ Solutions Architect</span></p>
@@ -213,13 +217,13 @@ const ParticleHeroSection = () => {
             <p className="hero-location">At <strong>Enterpret</strong><span aria-hidden="true">·</span>Bengaluru, India</p>
           </div>
           <div className="particle-visual">
-            <div className="particle-visual-heading"><span>A way of working, in motion</span><button type="button" onClick={() => { quietRef.current = !quiet; setQuiet(!quiet); wake.current(); }} aria-pressed={!quiet}>{quiet ? "Motion off" : "Motion on"}</button></div>
+            <div className="particle-visual-heading"><span>Context, taking shape</span><button type="button" onClick={() => { quietRef.current = !quiet; setQuiet(!quiet); wake.current(); }} aria-pressed={!quiet}>{quiet ? "Motion off" : "Motion on"}</button></div>
             <div ref={scene} className="particle-canvas-stage" data-ready={ready} aria-hidden="true">
-              <svg className="particle-poster" viewBox="0 0 1000 700"><defs><pattern id="particle-grid" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="2" fill="#3048d1" /></pattern></defs><text x="500" y="460" textAnchor="middle" fontFamily="Space Grotesk, sans-serif" fontSize="340" fontWeight="600" fill="url(#particle-grid)">FDE</text></svg>
+              <svg className="particle-poster" viewBox="0 0 1000 700"><defs><pattern id="particle-grid" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="2" fill="var(--particle-ink, #28455d)" /></pattern></defs><text x="500" y="460" textAnchor="middle" fontFamily="Space Grotesk, sans-serif" fontSize="340" fontWeight="600" fill="url(#particle-grid)">FDE</text></svg>
               <canvas ref={canvas} />
             </div>
             <div className="particle-caption"><div key={active} className="particle-chapter-copy"><p>{chapters[active].title}</p><span>{chapters[active].copy}</span></div><span className="particle-form-label" aria-hidden="true">{chapters[active].form}</span></div>
-            <p className="particle-art-note">Illustrative forms, not performance data.</p>
+            <p className="particle-art-note">An illustrative study.</p>
           </div>
           <div className="particle-navigation">
             <p className="particle-scroll-hint"><span aria-hidden="true" />Scroll to transform</p>
