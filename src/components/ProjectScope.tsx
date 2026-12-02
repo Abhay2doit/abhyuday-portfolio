@@ -11,6 +11,7 @@ const ProjectScope = ({ slug }: { slug: string }) => (
       <div className="scope-lambda-stages"><span>Delivery</span><span>Transformation</span><span>Ingestion</span></div>
       <p className="scope-service-note">Coordinated Lambda functions</p>
       <div className="scope-foundations"><span>SQS</span><span>KMS</span><span>Observability</span></div>
+      <p className="scope-service-note">Lambda chosen over an EC2-hosted script</p>
     </> : slug === "self-serve-connectors" ? <>
       <div className="scope-customer"><Link2 size={22} /><span>Application integrations</span></div>
       <div className="scope-stem" />
@@ -24,6 +25,16 @@ const ProjectScope = ({ slug }: { slug: string }) => (
       <div className="scope-core"><Users size={25} /><strong>S3 replication + KMS</strong></div>
       <div className="scope-stem" />
       <div className="scope-customer"><Database size={22} /><span>Customer data ingestion</span></div>
+      <p className="scope-service-note">S3 replication chosen over SFTP</p>
+    </> : slug === "mcp-connectors" ? <>
+      <div className="scope-pair scope-mcp-inputs">
+        <span><Link2 size={22} /><strong>Nango connectors</strong><small>monday.com<br />Outlook Calendar</small></span>
+        <span><Code2 size={22} /><strong>Custom &amp; niche MCPs</strong><small>Bring your own connections</small></span>
+      </div>
+      <div className="scope-funnel" />
+      <div className="scope-core"><Code2 size={25} /><strong>Dashboard workflows</strong></div>
+      <div className="scope-stem" />
+      <div className="scope-customer"><Link2 size={22} /><span>Connected tools</span></div>
     </> : slug === "integration-team" ? <>
       <div className="scope-customer"><Users size={22} /><span>Customer requirements</span></div>
       <div className="scope-stem" />

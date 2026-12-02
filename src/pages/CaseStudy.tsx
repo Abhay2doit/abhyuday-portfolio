@@ -2,6 +2,7 @@ import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { useParams } from "react-router-dom";
 import Navigation from "@/components/Navigation";
 import ContactSection from "@/components/ContactSection";
+import ProjectScope from "@/components/ProjectScope";
 import { projects } from "@/data/projects";
 import { sitePath } from "@/data/profile";
 import NotFound from "./NotFound";
@@ -24,11 +25,14 @@ const CaseStudy = () => {
           </header>
           <figure className="work-figure my-12 md:my-16">
             <figcaption className="eyebrow mb-6">Scope of the work</figcaption>
-            <ol className="work-flow">
-              {project.flow.map((step, index) => (
-                <li key={step}><span className="project-number">0{index + 1}</span><span>{step}</span></li>
-              ))}
-            </ol>
+            <div className="case-study-scope">
+              <div className="project-evidence"><ProjectScope slug={project.slug} /></div>
+              <ol className="work-flow">
+                {project.flow.map((step, index) => (
+                  <li key={step}><span className="project-number">0{index + 1}</span><span>{step}</span></li>
+                ))}
+              </ol>
+            </div>
           </figure>
           <div className="grid gap-12 md:grid-cols-12">
             <aside className="text-sm text-muted-foreground md:col-span-3" aria-label="Project context">
