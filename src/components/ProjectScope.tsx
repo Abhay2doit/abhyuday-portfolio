@@ -4,7 +4,7 @@ import { CheckCheck, Code2, Database, FileText, KeyRound, Link2, Users } from "l
 const ProjectScope = ({ slug }: { slug: string }) => (
   <div className={`project-scope scope-${slug}`} aria-hidden="true">
     {slug === "high-volume-etl" ? <>
-      <div className="scope-customer"><Database size={22} /><span>High-volume customer data</span></div>
+      <div className="scope-customer"><Database size={22} /><span>Around 1M records/day</span></div>
       <div className="scope-stem" />
       <div className="scope-core"><Code2 size={25} /><strong>AWS Step Functions</strong></div>
       <div className="scope-stem" />
@@ -21,7 +21,7 @@ const ProjectScope = ({ slug }: { slug: string }) => (
     </> : slug === "customer-data-delivery" ? <>
       <div className="scope-sources"><span>Internal databases</span><span>Data warehouses</span></div>
       <div className="scope-boundary"><KeyRound size={18} /><span>No direct connection</span></div>
-      <div className="scope-core"><Users size={25} /><strong>Agreed delivery architecture</strong></div>
+      <div className="scope-core"><Users size={25} /><strong>S3 replication + KMS</strong></div>
       <div className="scope-stem" />
       <div className="scope-customer"><Database size={22} /><span>Customer data ingestion</span></div>
     </> : slug === "integration-team" ? <>
