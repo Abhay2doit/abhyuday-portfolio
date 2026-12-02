@@ -1,6 +1,14 @@
 /** Normalized geometry for the scroll study. Shapes are illustrative, not measured data. */
 export const PARTICLE_COUNT = 1900;
 
+/** Fade the ink into theme-derived colors during the latter part of the scroll. */
+export function mixParticleColor(start, end, progress) {
+  const t = Math.max(0, Math.min(1, (progress - .3) / .7));
+  const blend = t * t * (3 - 2 * t);
+  const channels = start.map((channel, index) => Math.round(channel + (end[index] - channel) * blend));
+  return `rgb(${channels.join(" ")})`;
+}
+
 export function noise(index, salt = 0) {
   const value = Math.sin(index * 127.1 + salt * 311.7) * 43758.5453;
   return value - Math.floor(value);

@@ -1,6 +1,20 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { PARTICLE_COUNT, barShape, lineShape, networkShape, morphPoint, resamplePoints } from "../src/artwork/particle-shapes.mjs";
+import { PARTICLE_COUNT, barShape, lineShape, networkShape, mixParticleColor, morphPoint, resamplePoints } from "../src/artwork/particle-shapes.mjs";
+
+test("particle color gradually reaches the theme palette and reverses with scroll", () => {
+  const ink = [40, 69, 93], end = [154, 141, 172];
+  assert.equal(mixParticleColor(ink, end, 0), "rgb(40 69 93)");
+  assert.equal(mixParticleColor(ink, end, .3), "rgb(40 69 93)");
+  assert.equal(mixParticleColor(ink, end, .65), "rgb(97 105 133)");
+  assert.equal(mixParticleColor(ink, end, 1), "rgb(154 141 172)");
+  assert.equal(mixParticleColor(ink, end, -1), mixParticleColor(ink, end, 0));
+  assert.equal(mixParticleColor(ink, end, 2), mixParticleColor(ink, end, 1));
+  const channels = (progress) => mixParticleColor(ink, end, progress).match(/\d+/g).map(Number);
+  const before = channels(.64), after = channels(.66);
+  assert(before.every((channel, index) => after[index] > channel && after[index] - channel < 6));
+  assert.deepEqual(channels(.65), [97, 105, 133]);
+});
 
 test("every chart has a matching particle count and stays inside the visible stage", () => {
   for (const count of [1, 320, PARTICLE_COUNT]) {

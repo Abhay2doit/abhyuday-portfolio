@@ -1,12 +1,15 @@
 import { useEffect, useRef, useState } from "react";
 import { Download } from "lucide-react";
 import { sitePath } from "@/data/profile";
-import { PARTICLE_COUNT, barShape, lineShape, morphPoint, networkShape, noise, resamplePoints } from "@/artwork/particle-shapes.mjs";
+import { projects } from "@/data/projects";
+import { PARTICLE_COUNT, barShape, lineShape, mixParticleColor, morphPoint, networkShape, noise, resamplePoints } from "@/artwork/particle-shapes.mjs";
 
 type Point = { x: number; y: number };
+const projectCount = projects.length;
+const projectCountLabel = String(projectCount).padStart(2, "0");
 const chapters = [
   { label: "Context", form: "FDE", title: "Start close to the customer.", copy: "Understand the workflow and the constraints before choosing the technology." },
-  { label: "Focus", form: "01", title: "One problem, understood.", copy: "Turn the customer’s requirements into a clear scope and a delivery plan." },
+  { label: "Focus", form: projectCountLabel, title: `${projectCount} project ${projectCount === 1 ? "story" : "stories"}.`, copy: "Explore the integration engineering, data pipelines, and customer delivery work below." },
   { label: "Structure", form: "Bars", title: "Give the data structure.", copy: "Build the integrations, validation checks, and tools the solution needs." },
   { label: "Validate", form: "Curve", title: "Check what actually works.", copy: "Inspect the result, investigate the exceptions, and refine the approach." },
   { label: "Connect", form: "Network", title: "Bring the whole system together.", copy: "Carry customer context through rollout and bring recurring needs back to product and engineering." },
@@ -21,7 +24,13 @@ function textShape(text: string): Point[] {
   context.fillStyle = "#000";
   context.textAlign = "center";
   context.textBaseline = "middle";
-  context.font = `600 ${text === "01" ? 420 : 340}px "Space Grotesk", sans-serif`;
+  const isCount = /^\d+$/.test(text);
+  let fontSize = isCount ? 420 : 340;
+  context.font = `600 ${fontSize}px "Space Grotesk", sans-serif`;
+  if (isCount) {
+    fontSize *= Math.min(1, 620 / Math.max(1, context.measureText(text).width));
+    context.font = `600 ${fontSize}px "Space Grotesk", sans-serif`;
+  }
   context.fillText(text, 500, 360);
   const pixels = context.getImageData(0, 0, 1000, 700).data;
   const points: Point[] = [];
@@ -59,7 +68,18 @@ const ParticleHeroSection = () => {
     let width = 0, height = 0, displayedProgress = 0, frame = 0, disposed = false, visible = true;
     let previousTime = 0;
     let introStarted: number | undefined;
-    let palette = ["#28455d", "#45647e", "#7394ac"];
+    let palette = [[40, 69, 93], [69, 100, 126], [115, 148, 172]];
+    let endPalette = palette;
+    const colorProbe = document.createElement("canvas");
+    colorProbe.width = colorProbe.height = 1;
+    const colorContext = colorProbe.getContext("2d", { willReadFrequently: true });
+    const readColor = (value: string, fallback: number[]) => {
+      if (!colorContext || !CSS.supports("color", value)) return fallback;
+      colorContext.clearRect(0, 0, 1, 1);
+      colorContext.fillStyle = value;
+      colorContext.fillRect(0, 0, 1, 1);
+      return Array.from(colorContext.getImageData(0, 0, 1, 1).data).slice(0, 3);
+    };
 
     const render = (time: number) => {
       frame = 0;
@@ -83,7 +103,7 @@ const ParticleHeroSection = () => {
       const influence = Math.min(115, width * .16);
 
       for (let color = 0; color < palette.length; color++) {
-        context.fillStyle = palette[color];
+        context.fillStyle = mixParticleColor(palette[color], endPalette[color], displayedProgress);
         context.beginPath();
         for (let index = color; index < PARTICLE_COUNT; index += palette.length) {
           const point = noMotion ? source[index] : morphPoint(source[index], destination[index], blend, index);
@@ -133,7 +153,8 @@ const ParticleHeroSection = () => {
       element.height = Math.round(height * ratio);
       context.setTransform(ratio, 0, 0, ratio, 0, 0);
       const style = getComputedStyle(stage);
-      palette = ["--particle-ink", "--particle-mid", "--particle-soft"].map((token, index) => style.getPropertyValue(token).trim() || palette[index]);
+      palette = ["--particle-ink", "--particle-mid", "--particle-soft"].map((token, index) => readColor(style.getPropertyValue(token).trim(), palette[index]));
+      endPalette = ["--particle-end-ink", "--particle-end-mid", "--particle-end-soft"].map((token, index) => readColor(style.getPropertyValue(token).trim(), palette[index]));
       readScroll();
       requestRender();
     };
@@ -170,7 +191,7 @@ const ParticleHeroSection = () => {
     resize();
     document.fonts.ready.then(() => {
       if (disposed) return;
-      shapes = [textShape("FDE"), textShape("01"), barShape(), lineShape(), networkShape()];
+      shapes = [textShape("FDE"), textShape(projectCountLabel), barShape(), lineShape(), networkShape()];
       setReady(true);
       requestRender();
     }).catch(() => { if (!disposed) setUnavailable(true); });

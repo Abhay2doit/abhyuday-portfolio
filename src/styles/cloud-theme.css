@@ -13,6 +13,9 @@
   --particle-ink: #28455d;
   --particle-mid: #45647e;
   --particle-soft: #7394ac;
+  --particle-end-ink: color-mix(in srgb, var(--cloud-periwinkle) 62%, var(--ink));
+  --particle-end-mid: color-mix(in srgb, var(--cloud-lilac) 62%, var(--ink));
+  --particle-end-soft: color-mix(in srgb, var(--cloud-air) 62%, var(--ink));
   --background: 90 25% 98%;
   --foreground: 206 38% 20%;
   --card: 90 25% 99%;
