@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { useReveal } from "@/hooks/use-reveal";
 import Navigation from "@/components/Navigation";
 import ParticleHeroSection from "@/components/ParticleHeroSection";
@@ -9,6 +10,10 @@ import ContactSection from "@/components/ContactSection";
 
 const Index = () => {
   useReveal();
+  useEffect(() => {
+    const section = document.getElementById(window.location.hash.slice(1));
+    section?.scrollIntoView({ behavior: "instant" });
+  }, []);
   return (
     <div className="min-h-screen bg-background">
       <Navigation />

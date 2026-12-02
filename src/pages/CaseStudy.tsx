@@ -2,6 +2,7 @@ import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { useParams } from "react-router-dom";
 import Navigation from "@/components/Navigation";
 import ContactSection from "@/components/ContactSection";
+import ProjectScope from "@/components/ProjectScope";
 import { projects } from "@/data/projects";
 import { sitePath } from "@/data/profile";
 import NotFound from "./NotFound";
@@ -24,17 +25,36 @@ const CaseStudy = () => {
           </header>
           <figure className="work-figure my-12 md:my-16">
             <figcaption className="eyebrow mb-6">Scope of the work</figcaption>
-            <ol className="work-flow">
-              {project.flow.map((step, index) => (
-                <li key={step}><span className="project-number">0{index + 1}</span><span>{step}</span></li>
-              ))}
-            </ol>
+            <div className="case-study-scope">
+              <div className="project-evidence"><ProjectScope slug={project.slug} /></div>
+              <ol className="work-flow">
+                {project.flow.map((step, index) => (
+                  <li key={step}><span className="project-number">0{index + 1}</span><span>{step}</span></li>
+                ))}
+              </ol>
+            </div>
           </figure>
           <div className="grid gap-12 md:grid-cols-12">
-            <p className="text-sm text-muted-foreground md:col-span-3">Abhyuday Bhadauriya<br />Engineering &amp; customer delivery</p>
+            <aside className="text-sm text-muted-foreground md:col-span-3" aria-label="Project context">
+              <p>Abhyuday Bhadauriya<br />Engineering &amp; customer delivery</p>
+              {project.technologies && <div className="mt-8">
+                <h2 className="detail-label">Tools &amp; scope</h2>
+                <ul className="project-tools">{project.technologies.map((technology) => <li key={technology}>{technology}</li>)}</ul>
+              </div>}
+            </aside>
             <div className="space-y-10 md:col-span-8">
               <section aria-labelledby="contribution"><h2 id="contribution" className="text-2xl font-semibold">My contribution</h2><p className="mt-4 text-lg leading-8 text-muted-foreground">{project.contribution}</p></section>
               <section aria-labelledby="decisions"><h2 id="decisions" className="text-2xl font-semibold">Key decisions</h2><p className="mt-4 text-lg leading-8 text-muted-foreground">{project.decisions}</p></section>
+              {project.details && <section aria-labelledby="delivery-details">
+                <h2 id="delivery-details" className="text-2xl font-semibold">Inside the work</h2>
+                <div className="case-study-details">
+                  {project.details.map((detail) => <section key={detail.title}>
+                    <h3 className="text-xl font-medium leading-snug">{detail.title}</h3>
+                    <p className="mt-3 text-lg leading-8 text-muted-foreground">{detail.body}</p>
+                    {detail.items && <ul className="case-study-items">{detail.items.map((item) => <li key={item}>{item}</li>)}</ul>}
+                  </section>)}
+                </div>
+              </section>}
               <section aria-labelledby="outcome"><h2 id="outcome" className="text-2xl font-semibold">Outcome</h2><p className="mt-4 text-lg leading-8">{project.outcome}</p></section>
               <a className="text-link border-t border-border pt-8" href={sitePath(`/projects/${next.slug}/`)}>Next: {next.title}<ArrowUpRight aria-hidden="true" size={16} /></a>
             </div>
