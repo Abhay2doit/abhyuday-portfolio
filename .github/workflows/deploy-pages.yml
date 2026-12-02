@@ -43,6 +43,9 @@ jobs:
       - name: Verify ribbon motion and WebGL failure handling
         run: npm run test:artwork
 
+      - name: Verify particle shapes and scroll transitions
+        run: npm run test:particles
+
       - name: Verify static content, metadata, and links
         run: npm run check:static
 
