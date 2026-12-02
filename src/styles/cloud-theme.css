@@ -13,9 +13,13 @@
   --particle-ink: #28455d;
   --particle-mid: #45647e;
   --particle-soft: #7394ac;
-  --particle-end-ink: color-mix(in srgb, var(--cloud-periwinkle) 62%, var(--ink));
-  --particle-end-mid: color-mix(in srgb, var(--cloud-lilac) 62%, var(--ink));
-  --particle-end-soft: color-mix(in srgb, var(--cloud-air) 62%, var(--ink));
+  /* Stronger cloud-palette shades keep the small canvas marks distinct. */
+  --particle-blue: #2f86bd;
+  --particle-periwinkle: #7274d4;
+  --particle-lilac: #ae67b8;
+  --particle-end-ink: var(--particle-blue);
+  --particle-end-mid: var(--particle-periwinkle);
+  --particle-end-soft: var(--particle-lilac);
   --background: 90 25% 98%;
   --foreground: 206 38% 20%;
   --card: 90 25% 99%;

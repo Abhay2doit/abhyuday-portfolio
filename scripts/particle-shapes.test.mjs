@@ -5,15 +5,15 @@ import { PARTICLE_COUNT, barShape, lineShape, networkShape, mixParticleColor, mo
 test("particle color gradually reaches the theme palette and reverses with scroll", () => {
   const ink = [40, 69, 93], end = [154, 141, 172];
   assert.equal(mixParticleColor(ink, end, 0), "rgb(40 69 93)");
-  assert.equal(mixParticleColor(ink, end, .3), "rgb(40 69 93)");
-  assert.equal(mixParticleColor(ink, end, .65), "rgb(97 105 133)");
+  assert.notEqual(mixParticleColor(ink, end, .25), mixParticleColor(ink, end, 0));
+  assert.equal(mixParticleColor(ink, end, .5), "rgb(97 105 133)");
   assert.equal(mixParticleColor(ink, end, 1), "rgb(154 141 172)");
   assert.equal(mixParticleColor(ink, end, -1), mixParticleColor(ink, end, 0));
   assert.equal(mixParticleColor(ink, end, 2), mixParticleColor(ink, end, 1));
   const channels = (progress) => mixParticleColor(ink, end, progress).match(/\d+/g).map(Number);
-  const before = channels(.64), after = channels(.66);
+  const before = channels(.49), after = channels(.51);
   assert(before.every((channel, index) => after[index] > channel && after[index] - channel < 6));
-  assert.deepEqual(channels(.65), [97, 105, 133]);
+  assert.deepEqual(channels(.5), [97, 105, 133]);
 });
 
 test("every chart has a matching particle count and stays inside the visible stage", () => {

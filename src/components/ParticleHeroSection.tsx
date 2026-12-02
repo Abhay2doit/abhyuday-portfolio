@@ -105,7 +105,10 @@ const ParticleHeroSection = () => {
       for (let color = 0; color < palette.length; color++) {
         context.fillStyle = mixParticleColor(palette[color], endPalette[color], displayedProgress);
         context.beginPath();
-        for (let index = color; index < PARTICLE_COUNT; index += palette.length) {
+        // The points are ordered from left to right; broad hue groups avoid a grey-looking dither.
+        const first = Math.floor(color * PARTICLE_COUNT / palette.length);
+        const last = Math.floor((color + 1) * PARTICLE_COUNT / palette.length);
+        for (let index = first; index < last; index++) {
           const point = noMotion ? source[index] : morphPoint(source[index], destination[index], blend, index);
           const x = ((.08 + noise(index, 41) * .84) * (1 - gather) + point.x * gather) * width;
           const y = ((.08 + noise(index, 42) * .84) * (1 - gather) + point.y * gather) * height;
