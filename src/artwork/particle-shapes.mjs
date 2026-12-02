@@ -1,9 +1,9 @@
 /** Normalized geometry for the scroll study. Shapes are illustrative, not measured data. */
 export const PARTICLE_COUNT = 1900;
 
-/** Fade the ink into theme-derived colors during the latter part of the scroll. */
+/** Bring in the cloud-palette hues smoothly across the full scroll journey. */
 export function mixParticleColor(start, end, progress) {
-  const t = Math.max(0, Math.min(1, (progress - .3) / .7));
+  const t = Math.max(0, Math.min(1, progress));
   const blend = t * t * (3 - 2 * t);
   const channels = start.map((channel, index) => Math.round(channel + (end[index] - channel) * blend));
   return `rgb(${channels.join(" ")})`;
