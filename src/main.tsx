@@ -1,9 +1,10 @@
 import { createRoot, hydrateRoot } from "react-dom/client";
 import App from "./App.tsx";
 import "./index.css";
+import "./styles/cloud-theme.css";
 
 const root = document.getElementById("root")!;
-if (root.hasChildNodes()) {
+if (root.childElementCount > 0) {
   hydrateRoot(root, <App />);
 } else {
   createRoot(root).render(<App />);

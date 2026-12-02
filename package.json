@@ -13,7 +13,8 @@
     "predeploy": "npm run build",
     "deploy": "gh-pages -d dist",
     "check:static": "node scripts/check-static.mjs",
-    "test:artwork": "node --test scripts/ribbon.test.mjs"
+    "test:artwork": "node --test scripts/ribbon.test.mjs",
+    "test:particles": "node --test scripts/particle-shapes.test.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.10.0",

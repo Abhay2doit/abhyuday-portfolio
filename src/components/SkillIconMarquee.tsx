@@ -1,74 +1,37 @@
-import { useEffect, useRef } from "react";
+import { useState } from "react";
+import { Pause, Play } from "lucide-react";
+import { sitePath } from "@/data/profile";
 
-const basePath = import.meta.env.BASE_URL;
-
-const skillIcons = [
-  { name: "React", path: `${basePath}/icons/react.svg` },
-  { name: "TypeScript", path: `${basePath}/icons/typescript.svg` },
-  { name: "Python", path: `${basePath}/icons/python.svg` },
-  { name: "AWS", path: `${basePath}/icons/aws.svg` },
-  { name: "Docker", path: `${basePath}/icons/docker-svgrepo-com.svg` },
-  { name: "OpenAI", path: `${basePath}/icons/openai.svg` },
-  { name: "Gemini", path: `${basePath}/icons/gemini-color.svg` },
-  { name: "Claude", path: `${basePath}/icons/claude-color.svg` },
-  { name: "LLaMA", path: `${basePath}/icons/ollama.svg` }, // Assuming Ollama is used for LLaMA as per file list
-  { name: "Hugging Face", path: `${basePath}/icons/huggingface-color.svg` },
-  { name: "MongoDB", path: `${basePath}/icons/mongodb.svg` },
-  { name: "MySQL", path: `${basePath}/icons/mysql.svg` },
-  { name: "n8n", path: `${basePath}/icons/n8n.svg` },
-  { name: "Anthropic", path: `${basePath}/icons/anthropic.svg` },
-  { name: "JavaScript", path: `${basePath}/icons/javascript.svg` },
+const tools = [
+  { name: "Python", file: "python.svg" },
+  { name: "React", file: "react.svg" },
+  { name: "TypeScript", file: "typescript.svg" },
+  { name: "AWS", file: "aws.svg" },
+  { name: "Docker", file: "docker-svgrepo-com.svg" },
+  { name: "Claude", file: "claude-color.svg" },
+  { name: "OpenAI", file: "openai.svg" },
+  { name: "Gemini", file: "gemini-color.svg" },
+  { name: "Ollama", file: "ollama.svg" },
+  { name: "Hugging Face", file: "huggingface-color.svg" },
+  { name: "MongoDB", file: "mongodb.svg" },
+  { name: "MySQL", file: "mysql.svg" },
+  { name: "n8n", file: "n8n.svg" },
+  { name: "JavaScript", file: "javascript.svg" },
 ];
 
 const SkillIconMarquee = () => {
-  const scrollRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const scrollContainer = scrollRef.current;
-    if (!scrollContainer) return;
-
-    let animationId: number;
-    let scrollPos = 0;
-    const speed = 0.5;
-
-    const scroll = () => {
-      scrollPos += speed;
-      if (scrollPos >= scrollContainer.scrollWidth / 2) {
-        scrollPos = 0;
-      }
-      scrollContainer.scrollLeft = scrollPos;
-      animationId = requestAnimationFrame(scroll);
-    };
-
-    animationId = requestAnimationFrame(scroll);
-
-    return () => cancelAnimationFrame(animationId);
-  }, []);
-
+  const [paused, setPaused] = useState(false);
   return (
-    <div className="w-full overflow-hidden py-8">
-      <div
-        ref={scrollRef}
-        className="flex gap-4 overflow-hidden"
-        style={{ scrollBehavior: "auto" }}
-      >
-        {/* Duplicate icons for seamless loop */}
-        {[...skillIcons, ...skillIcons].map((skill, index) => (
-          <div
-            key={`${skill.name}-${index}`}
-            className="flex-shrink-0 flex items-center justify-center w-16 h-16 md:w-20 md:h-20 p-3 rounded-2xl cloud-shell hover:bg-primary/10 transition-all duration-300 hover:scale-110 cursor-default group"
-            title={skill.name}
-          >
-            <div className="w-full h-full transition-transform duration-300 group-hover:scale-105 flex items-center justify-center">
-              <img
-                src={skill.path}
-                alt={skill.name}
-                className="w-full h-full object-contain"
-                loading="lazy"
-              />
-            </div>
-          </div>
-        ))}
+    <div className="tools-marquee" data-paused={paused}>
+      <div className="tools-heading"><p>Tools I work with</p><button type="button" className="marquee-toggle" onClick={() => setPaused((value) => !value)} aria-label={paused ? "Play skills marquee" : "Pause skills marquee"}>
+        {paused ? <Play size={14} aria-hidden="true" /> : <Pause size={14} aria-hidden="true" />}{paused ? "Play" : "Pause"}
+      </button></div>
+      <div className="tools-window">
+        <div className="tools-track">
+          {[false, true].map((duplicate) => <ul className="tools-group" key={String(duplicate)} aria-hidden={duplicate || undefined}>
+            {tools.map((tool) => <li key={tool.name}><img src={sitePath(`/icons/${tool.file}`)} width="28" height="28" alt="" loading="lazy" /><span>{tool.name}</span></li>)}
+          </ul>)}
+        </div>
       </div>
     </div>
   );

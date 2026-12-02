@@ -1,6 +1,6 @@
-import { ArrowUpRight } from "lucide-react";
 import { projects } from "@/data/projects";
 import { sitePath } from "@/data/profile";
+import ProjectScope from "./ProjectScope";
 
 const ProjectsSection = () => (
   <section id="projects" className="section-space anchor-section border-t border-border" aria-labelledby="projects-title">
@@ -12,21 +12,22 @@ const ProjectsSection = () => (
         </div>
         <p className="max-w-sm text-sm leading-6 text-muted-foreground">Selected integration, validation, and onboarding work.</p>
       </div>
-      <div className="divide-y divide-border border-y border-border">
+      <div className="project-stories">
         {projects.map((project) => (
-          <article data-reveal key={project.slug} className="project-row grid gap-5 py-8 md:grid-cols-12 md:gap-8 md:py-10">
-            <div className="md:col-span-3">
-              <span className="project-number">{project.number}</span>
-              <p className="mt-3 text-xs leading-5 text-muted-foreground">{project.context}</p>
+          <article data-reveal key={project.slug} className="project-row project-story">
+            <div className="project-evidence">
+              <p className="project-context">{project.context}</p>
+              <ProjectScope slug={project.slug} />
+              <p className="scope-caption">Scope of the work</p>
             </div>
-            <div className="md:col-span-9">
+            <div className="project-story-copy">
               <h3 className="max-w-3xl text-2xl font-semibold leading-tight tracking-[-0.03em] md:text-3xl">
                 <a className="project-title-link" href={sitePath(`/projects/${project.slug}/`)}>{project.title}</a>
               </h3>
               <p className="mt-4 max-w-3xl text-base leading-7 text-muted-foreground">{project.problem}</p>
               <p className="mt-4 max-w-3xl text-base leading-7 text-muted-foreground"><span className="font-semibold text-foreground">My contribution: </span>{project.contribution}</p>
-              <p className="mt-4 max-w-3xl text-base leading-7">{project.outcome}</p>
-              <a className="text-link mt-6" aria-label={`Read case study: ${project.title}`} href={sitePath(`/projects/${project.slug}/`)}>Read the case study <ArrowUpRight aria-hidden="true" size={16} /></a>
+              <p className="project-outcome"><span>Outcome</span>{project.outcome}</p>
+              <a className="text-link mt-6" aria-label={`Read case study: ${project.title}`} href={sitePath(`/projects/${project.slug}/`)}>Read the case study</a>
             </div>
           </article>
         ))}

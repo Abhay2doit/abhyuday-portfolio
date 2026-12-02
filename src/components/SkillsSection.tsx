@@ -1,5 +1,5 @@
-import { ArrowUpRight } from "lucide-react";
 import { sitePath } from "@/data/profile";
+import SkillIconMarquee from "./SkillIconMarquee";
 
 const practices = [
   {
@@ -27,7 +27,7 @@ const SkillsSection = () => (
     <div className="container mx-auto px-4 md:px-8">
       <div data-reveal className="approach-intro">
         <div>
-          <p className="eyebrow mb-4">How I work</p>
+          <p className="eyebrow mb-4">Engineering approach</p>
           <h2 id="skills-title" className="section-title">I figure <span className="block text-primary">things out.</span></h2>
         </div>
         <div className="approach-statement">
@@ -48,8 +48,9 @@ const SkillsSection = () => (
 
       <div className="approach-footer">
         <p>Understand the problem. Choose an approach. Check the result.</p>
-        <a className="text-link" href={sitePath("/ai-corner/workflows/")}>Explore my workflow notes <ArrowUpRight aria-hidden="true" size={16} /></a>
+        <a className="text-link" href={sitePath("/ai-corner/workflows/")}>Explore my workflow notes</a>
       </div>
+      <SkillIconMarquee />
     </div>
   </section>
 );
