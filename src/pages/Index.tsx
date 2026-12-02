@@ -14,10 +14,10 @@ const Index = () => {
       <Navigation />
       <main id="main-content">
         <HeroSection />
+        <ProjectsSection />
         <CustomerFirstSection />
         <ExperienceSection />
         <SkillsSection />
-        <ProjectsSection />
         <ContactSection />
       </main>
     </div>

@@ -47,7 +47,7 @@ const ExperienceSection = () => (
             </div>
             <div className="md:col-span-9">
               <p className="font-medium">{item.role}</p>
-              <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">{item.detail}</p>
+              <p className="mt-2 max-w-3xl text-base leading-7 text-muted-foreground">{item.detail}</p>
             </div>
           </li>
         ))}

@@ -3,7 +3,7 @@ import App from "./App.tsx";
 import "./index.css";
 
 const root = document.getElementById("root")!;
-if (root.hasChildNodes()) {
+if (root.childElementCount > 0) {
   hydrateRoot(root, <App />);
 } else {
   createRoot(root).render(<App />);
