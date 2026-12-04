@@ -1,17 +1,14 @@
 import Navigation from "@/components/Navigation";
-import { sitePath } from "@/data/profile";
+import AICornerNavigation from "@/components/AICornerNavigation";
 import {
-  ArrowRight,
   Brain,
   CheckCircle2,
   Code2,
   Eye,
   GitBranch,
-  Lightbulb,
   Network,
   ServerCog,
   ShieldCheck,
-  Sparkles,
   Workflow,
 } from "lucide-react";
 
@@ -118,40 +115,6 @@ const detailContent = {
   diagram: string;
 }>;
 
-const tiles = [
-  {
-    key: "projects",
-    title: "Projects",
-    icon: Sparkles,
-    color: "text-primary",
-    bg: "bg-primary/10",
-    description: "Spatial command surface, technical design, and architecture notes.",
-  },
-  {
-    key: "workflows",
-    title: "Workflows",
-    icon: Workflow,
-    color: "text-secondary",
-    bg: "bg-secondary/10",
-    description: "Prompt-to-plan-to-tool orchestration patterns and execution lifecycle.",
-  },
-  {
-    key: "ideas",
-    title: "Ideas",
-    icon: Lightbulb,
-    color: "text-accent",
-    bg: "bg-accent/10",
-    description: "Product directions for voice-first app control and agent review modes.",
-  },
-] satisfies Array<{
-  key: TileKey;
-  title: string;
-  icon: typeof Sparkles;
-  color: string;
-  bg: string;
-  description: string;
-}>;
-
 const AICorner = ({ activeTile = "projects" }: { activeTile?: TileKey }) => {
   const activeDetail = detailContent[activeTile];
 
@@ -171,49 +134,14 @@ const AICorner = ({ activeTile = "projects" }: { activeTile?: TileKey }) => {
                 </span>
               </div>
               <h1 className="font-display text-4xl md:text-7xl font-extrabold tracking-[-0.05em] mb-6 text-foreground">
-                AI Projects & <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">Workflows</span>
+                {activeTile === "workflows" ? "Agent workflows" : activeTile === "ideas" ? "AI product ideas" : "AI projects & architecture"}
               </h1>
               <p className="text-muted-foreground text-lg leading-relaxed max-w-2xl mx-auto">
-                Exploring the intersection of artificial intelligence, automation, and innovative solutions. 
-                A space for my AI experiments, workflows, and ideas.
+                Projects I’m exploring, agent workflows, and notes from what I’m reading.
               </p>
             </div>
 
-            {/* Category Cards */}
-            <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
-              {tiles.map((tile) => {
-                const Icon = tile.icon;
-                const isActive = activeTile === tile.key;
-
-                return (
-                  <a
-                    key={tile.key}
-                    href={sitePath(tile.key === "projects" ? "/ai-corner/" : `/ai-corner/${tile.key}/`)}
-                    className={`group text-left cloud-shell rounded-[1.5rem] p-8 transition-all ${
-                      isActive
-                        ? "ring-1 ring-primary translate-y-[-4px]"
-                        : "hover:translate-y-[-4px]"
-                    }`}
-                    aria-current={isActive ? "page" : undefined}
-                  >
-                    <div className={`w-12 h-12 ${tile.bg} rounded-2xl flex items-center justify-center mb-4`}>
-                      <Icon className={`w-6 h-6 ${tile.color}`} />
-                    </div>
-                    <div className="flex items-center justify-between gap-4">
-                      <h3 className="font-display text-xl font-bold text-foreground">{tile.title}</h3>
-                      <ArrowRight
-                        className={`w-5 h-5 transition-transform ${
-                          isActive ? "text-primary translate-x-1" : "text-muted-foreground group-hover:translate-x-1"
-                        }`}
-                      />
-                    </div>
-                    <p className="text-muted-foreground text-sm mt-3 leading-relaxed">
-                      {tile.description}
-                    </p>
-                  </a>
-                );
-              })}
-            </div>
+            <AICornerNavigation active={activeTile} />
 
             {/* Detail Panel */}
             <div className="mt-16 max-w-6xl mx-auto cloud-shell rounded-[2rem] overflow-hidden">

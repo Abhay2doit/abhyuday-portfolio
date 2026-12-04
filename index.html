@@ -1,15 +1,21 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-9BDH63LLVD"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag() { dataLayer.push(arguments); }
-    gtag('js', new Date());
-    gtag('config', 'G-9BDH63LLVD');
+  <script id="production-analytics">
+    if (window.location.hostname === 'abhay2doit.github.io') {
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      window.gtag('js', new Date());
+      window.gtag('config', 'G-9BDH63LLVD');
+      var analyticsTag = document.createElement('script');
+      analyticsTag.async = true;
+      analyticsTag.src = 'https://www.googletagmanager.com/gtag/js?id=G-9BDH63LLVD';
+      document.head.appendChild(analyticsTag);
+    }
   </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="OoyqFdHnIhVfvOf3otynfMLt6q3tdBybD1Nam8toFRU" />
   <title>Abhyuday Bhadauriya | Applied AI &amp; Forward-Deployed Engineering</title>
   <meta name="description" content="Solutions Architect and forward-deployed engineer in Bengaluru, building applied AI solutions, enterprise integrations, and reusable delivery tooling." />
   <meta name="author" content="Abhyuday Bhadauriya" />

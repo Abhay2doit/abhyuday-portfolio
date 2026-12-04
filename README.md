@@ -22,7 +22,7 @@ npm run preview
 
 The build creates a browser bundle and a temporary React server-rendering bundle.
 `scripts/prerender.mjs` uses the same components and content data to write complete
-HTML for the homepage, three case studies, and three AI Corner views. React
+HTML for the homepage, seven case studies, and four AI Corner views. React
 hydrates that content in the browser. The published site remains fully static;
 GitHub Pages does not need a Node server.
 
@@ -41,6 +41,10 @@ before publishing changes to `main`.
 
 - `src/data/profile.ts`: identity, public profile links, and site URL.
 - `src/data/projects.ts`: shared case-study summaries and detail content.
+- `src/data/reading.ts`: confirmed papers/articles, source details, reading
+  takeaways, and clearly labeled proposed experiments.
+- `src/lib/discovery.ts`: generates the optional crawler link index from the
+  same project data and published routes used by the site.
 - `src/components/ExperienceSection.tsx`: work history. Dates follow LinkedIn;
   the February–April 2024 Observe.AI role overlap is intentional.
 - `src/components/SkillsSection.tsx`: engineering background and daily work with
@@ -79,8 +83,9 @@ server-rendered content stays visible without JavaScript.
 
 ## Crawlers and discovery
 
-All public content is served in the initial HTML. `public/llms.txt` provides an
-optional link index; it does not guarantee discovery or citations.
+All public content is served in the initial HTML. The build generates `llms.txt`
+from shared content and route data, so new case studies and Reading notes stay
+in sync. This optional index does not guarantee discovery or citations.
 
 Standard robots.txt policy is read from the **hostname root**. This project is
 hosted under `/abhyuday-portfolio/`, so its `public/robots.txt` is published below
@@ -88,7 +93,29 @@ that path and does not control origin-wide crawling. The hostname-root file is
 currently absent, which does not itself disallow crawling. To explicitly manage
 origin-wide bot rules, publish a root robots.txt through the GitHub user site or
 a correctly configured custom-domain site. Do not point canonicals to a custom
-domain until it actually serves the portfolio.
+domain until it actually serves the portfolio. Ready-to-review root files and
+publishing instructions are in `hosting/hostname-root/`; deploying the portfolio
+alone does not publish them at the hostname root.
+
+### Indexing verification
+
+Use the URL-prefix property `https://abhay2doit.github.io/abhyuday-portfolio/`
+in Google Search Console and Bing Webmaster Tools. Submit
+`https://abhay2doit.github.io/abhyuday-portfolio/sitemap.xml`. Inspect the homepage
+and representative project URLs. A successful HTTP request or sitemap submission
+does not prove indexing; report each dashboard's actual crawl/index status.
+The Reading notes route is included in the next reviewed site release.
+
+### Analytics
+
+Keep measurement ID `G-9BDH63LLVD`. The tag now initializes only on the production
+hostname, excluding localhost and third-party previews from future page-view
+reports. Existing test traffic remains in historical data. The static checks
+verify the production configuration and excluded preview hosts. Keep this tag
+available for the existing Google Analytics ownership-verification method.
+The public `google-site-verification` meta tag provides an additional ownership
+method for the same owner after this change is deployed and verified in Search
+Console. It is an intended public verification value, not an API credential.
 
 ## Deployment
 
