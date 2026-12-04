@@ -1,6 +1,6 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { render, pagePaths, metadataFor, structuredDataFor } from "../dist-ssr/entry-server.js";
+import { render, pagePaths, metadataFor, structuredDataFor, crawlerIndex } from "../dist-ssr/entry-server.js";
 
 const origin = "https://abhay2doit.github.io/abhyuday-portfolio/";
 const escape = (value) => value.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
@@ -25,4 +25,5 @@ for (const route of [...pagePaths, "/404/"]) {
 const urls = pagePaths.map((route) => `<url><loc>${new URL(route.slice(1), origin).href}</loc></url>`).join("\n");
 await writeFile("dist/sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`);
 await writeFile("dist/.nojekyll", "");
-console.log(`Pre-rendered ${pagePaths.length} pages, a 404 page, and sitemap.xml`);
+await writeFile("dist/llms.txt", crawlerIndex());
+console.log(`Pre-rendered ${pagePaths.length} pages, a 404 page, sitemap.xml, and llms.txt`);

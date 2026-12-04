@@ -1,0 +1,15 @@
+# Serve this file at https://abhay2doit.github.io/robots.txt.
+# Search/retrieval access is separate from AI model training preferences.
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: *
+Allow: /
+
+Sitemap: https://abhay2doit.github.io/abhyuday-portfolio/sitemap.xml

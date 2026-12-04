@@ -2,16 +2,20 @@ import assert from "node:assert/strict";
 import { readFile, stat } from "node:fs/promises";
 import path from "node:path";
 import { gzipSync } from "node:zlib";
+import { runInNewContext } from "node:vm";
 import { pagePaths } from "../dist-ssr/entry-server.js";
 
 const base = "/abhyuday-portfolio";
 const origin = `https://abhay2doit.github.io${base}/`;
 const sitemap = await readFile("dist/sitemap.xml", "utf8");
+const crawlerIndex = await readFile("dist/llms.txt", "utf8");
 for (const route of pagePaths) {
   const html = await readFile(path.join("dist", route, "index.html"), "utf8");
   const canonical = new URL(route.slice(1), origin).href;
   assert(html.includes(`<link rel="canonical" href="${canonical}"`), `Wrong canonical: ${route}`);
   assert(html.includes(`<meta property="og:url" content="${canonical}"`), `Wrong social URL: ${route}`);
+  assert(crawlerIndex.includes(canonical), `Page absent from llms.txt: ${route}`);
+  assert.equal((html.match(/id="production-analytics"/g) ?? []).length, 1, `Expected one analytics initializer: ${route}`);
   assert(!html.includes("<!--app-html-->"), `Unrendered page: ${route}`);
   assert(/<h1[ >]/.test(html), `Missing main heading: ${route}`);
   assert(!html.includes('name="robots" content="noindex"'), `Accidental noindex: ${route}`);
@@ -31,14 +35,42 @@ for (const route of pagePaths) {
   }
 }
 const home = await readFile("dist/index.html", "utf8");
+const analytics = home.match(/<script id="production-analytics">([\s\S]*?)<\/script>/)?.[1];
+assert(analytics, "Missing production analytics initializer");
+for (const hostname of ["abhay2doit.github.io", "localhost", "127.0.0.1", "preview.lovable.app", "abhay2doit.github.io.example.com"]) {
+  const scripts = [];
+  const window = { location: { hostname } };
+  runInNewContext(analytics, { window, document: {
+    createElement: () => ({}), head: { appendChild: (script) => scripts.push(script) },
+  } });
+  if (hostname === "abhay2doit.github.io") {
+    assert.equal(scripts.length, 1, "Production must load exactly one Google tag");
+    assert.equal(scripts[0].src, "https://www.googletagmanager.com/gtag/js?id=G-9BDH63LLVD");
+    assert.equal(scripts[0].async, true);
+    assert.deepEqual(Array.from(window.dataLayer, (args) => Array.from(args)).filter(([command]) => command === "config"), [["config", "G-9BDH63LLVD"]]);
+  } else {
+    assert.equal(scripts.length, 0, `Preview must not load analytics: ${hostname}`);
+    assert.equal(window.dataLayer, undefined, `Preview must not queue analytics: ${hostname}`);
+  }
+}
+const reading = await readFile("dist/ai-corner/reading/index.html", "utf8");
+assert(reading.includes("The components of agent memory"), "Reading note missing from initial HTML");
+assert(reading.includes("https://www.anthropic.com/research/components-of-agent-memory"), "Missing reading source");
+assert(home.includes(`${base}/ai-corner/reading/`), "Reading notes must be discoverable from the homepage");
+
 const projectCount = pagePaths.filter((route) => route.startsWith("/projects/")).length;
 assert(home.includes(`aria-label="Show focus: ${String(projectCount).padStart(2, "0")}"`), "Particle count must match the current project list");
 for (const text of ["Enterpret", "Observe.AI", "Experience", "Claude", "Aug 2019", "Jul 2019", "Sep 2017", "github.com/Abhay2doit"]) assert(home.includes(text), `Missing public profile content: ${text}`);
 assert(!home.includes("data-reveal-pending"), "Static content must be visible before JavaScript runs");
+const rootPolicy = await readFile("hosting/hostname-root/robots.txt", "utf8");
+assert(rootPolicy.includes(`Sitemap: ${origin}sitemap.xml`), "Root policy must advertise the production sitemap");
+for (const agent of ["OAI-SearchBot", "Claude-SearchBot", "Claude-User"]) assert(rootPolicy.includes(`User-agent: ${agent}\nAllow: /`));
+assert(!rootPolicy.includes("Disallow: /"), "Unexpected root crawl restriction");
 const notFound = await readFile("dist/404.html", "utf8");
 assert(notFound.includes('name="robots" content="noindex"'));
 assert(!notFound.includes('id="experience"'));
 assert((await stat("dist/social-card.png")).size > 1000);
+assert(!(await readFile("dist/ribbon-scene.html", "utf8")).includes("G-9BDH63LLVD"), "Decorative iframe must not send page views");
 const manifest = JSON.parse(await readFile("dist/.vite/manifest.json", "utf8"));
 const entryFiles = (key, found = new Set()) => {
   const entry = manifest[key];

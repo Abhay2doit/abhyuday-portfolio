@@ -7,6 +7,7 @@ import { BASE_PATH } from "@/data/profile";
 import Index from "./pages/Index";
 import AICorner from "./pages/AICorner";
 import CaseStudy from "./pages/CaseStudy";
+import ReadingNotes from "./pages/ReadingNotes";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -20,6 +21,7 @@ export const AppContent = () => (
         <Route path="/ai-corner" element={<AICorner />} />
         <Route path="/ai-corner/workflows" element={<AICorner activeTile="workflows" />} />
         <Route path="/ai-corner/ideas" element={<AICorner activeTile="ideas" />} />
+        <Route path="/ai-corner/reading" element={<ReadingNotes />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
     </TooltipProvider>

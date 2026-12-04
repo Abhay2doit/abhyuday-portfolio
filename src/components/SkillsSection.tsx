@@ -48,7 +48,10 @@ const SkillsSection = () => (
 
       <div className="approach-footer">
         <p>Understand the problem. Choose an approach. Check the result.</p>
-        <a className="text-link" href={sitePath("/ai-corner/workflows/")}>Explore my workflow notes</a>
+        <div className="flex flex-wrap gap-x-6 gap-y-3">
+          <a className="text-link" href={sitePath("/ai-corner/workflows/")}>Explore my workflow notes</a>
+          <a className="text-link" href={sitePath("/ai-corner/reading/")}>Reading notes</a>
+        </div>
       </div>
       <SkillIconMarquee />
     </div>
