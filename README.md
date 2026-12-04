@@ -113,6 +113,9 @@ hostname, excluding localhost and third-party previews from future page-view
 reports. Existing test traffic remains in historical data. The static checks
 verify the production configuration and excluded preview hosts. Keep this tag
 available for the existing Google Analytics ownership-verification method.
+The public `google-site-verification` meta tag provides an additional ownership
+method for the same owner after this change is deployed and verified in Search
+Console. It is an intended public verification value, not an API credential.
 
 ## Deployment
 
