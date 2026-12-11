@@ -8,11 +8,11 @@ type Point = { x: number; y: number };
 const projectCount = projects.length;
 const projectCountLabel = String(projectCount).padStart(2, "0");
 const chapters = [
-  { label: "Context", form: "FDE", title: "Start close to the customer.", copy: "Understand the workflow and the constraints before choosing the technology." },
-  { label: "Focus", form: projectCountLabel, title: `${projectCount} project ${projectCount === 1 ? "story" : "stories"}.`, copy: "Explore the integration engineering, data pipelines, and customer delivery work below." },
-  { label: "Structure", form: "Bars", title: "Give the data structure.", copy: "Build the integrations, validation checks, and tools the solution needs." },
-  { label: "Validate", form: "Curve", title: "Check what actually works.", copy: "Inspect the result, investigate the exceptions, and refine the approach." },
-  { label: "Connect", form: "Network", title: "Bring the whole system together.", copy: "Carry customer context through rollout and bring recurring needs back to product and engineering." },
+  { label: "Context", form: "FDE", title: "Let the constraints inform the architecture.", copy: "Understand the customer’s workflow, data, and access boundaries before selecting the implementation." },
+  { label: "Focus", form: projectCountLabel, title: `${projectCount} architecture case ${projectCount === 1 ? "study" : "studies"}.`, copy: "AWS ingestion, enterprise data delivery, reusable connections, and MCP integration design." },
+  { label: "Structure", form: "Bars", title: "Make the system boundaries explicit.", copy: "Separate orchestration, processing, and source-specific integration responsibilities." },
+  { label: "Validate", form: "Curve", title: "Carry the design into operations.", copy: "Validate the implementation, investigate exceptions, and keep the delivery accountable to the customer’s requirements." },
+  { label: "Connect", form: "Network", title: "Own the path through rollout.", copy: "Work across customers, Product, and Engineering to resolve delivery constraints and turn recurring needs into reusable capability." },
 ];
 
 function textShape(text: string): Point[] {
@@ -235,9 +235,9 @@ const ParticleHeroSection = () => {
         <div className="container particle-layout mx-auto px-4 md:px-8">
           <div className="particle-intro">
             <p className="hero-role">Forward-Deployed Engineer <span>/ Solutions Architect</span></p>
-            <h1 id="intro-title">Customer context.<br /><span>Into working<br className="particle-title-break" /> systems.</span></h1>
-            <p className="particle-bio">I’m Abhyuday. I build applied AI solutions and enterprise integrations with customers, from discovery through rollout.</p>
-            <div className="hero-actions"><a className="action-link" href="#projects">View selected work</a><a className="text-link" href={sitePath("/Abhyuday_Bhadauriya_Resume.pdf")} download><Download size={16} aria-hidden="true" /> Résumé</a></div>
+            <h1 id="intro-title">Design the system.<br /><span>Own the delivery.</span></h1>
+            <p className="particle-bio">I’m Abhyuday, a solutions architect working across applied AI and enterprise integrations. I own the path from customer discovery and architecture decisions to implementation, validation, and rollout.</p>
+            <div className="hero-actions"><a className="action-link" href="#projects">Explore the architecture</a><a className="text-link" href={sitePath("/Abhyuday_Bhadauriya_Resume.pdf")} download><Download size={16} aria-hidden="true" /> Résumé</a></div>
             <p className="hero-location">At <strong>Enterpret</strong><span aria-hidden="true">·</span>Bengaluru, India</p>
           </div>
           <div className="particle-visual">
@@ -254,7 +254,7 @@ const ParticleHeroSection = () => {
             <div className="particle-chapters" role="group" aria-label="Explore the particle shapes">
               {chapters.map((chapter, index) => <button key={chapter.label} type="button" onClick={() => selectChapter(index)} aria-pressed={active === index} aria-label={`Show ${chapter.label.toLowerCase()}: ${chapter.form}`}><span className="chapter-dot" aria-hidden="true" /><span>{chapter.label}</span></button>)}
             </div>
-            <a className="particle-skip" href="#projects">Skip to the work</a>
+            <a className="particle-skip" href="#projects">View case studies</a>
           </div>
         </div>
       </div>

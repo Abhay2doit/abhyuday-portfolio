@@ -8,8 +8,8 @@ const ContactSection = () => (
       <p className="eyebrow mb-4">Contact</p>
       <div data-reveal className="grid gap-8 md:grid-cols-12 md:items-end">
         <div className="md:col-span-7">
-          <h2 id="contact-title" className="section-title">Let’s talk about the work.</h2>
-          <p className="mt-5 max-w-xl text-base leading-7 text-muted-foreground">For conversations about applied AI, integrations, or customer-facing engineering, reach me by email or on LinkedIn.</p>
+          <h2 id="contact-title" className="section-title">Let’s work through the system.</h2>
+          <p className="mt-5 max-w-xl text-base leading-7 text-muted-foreground">For conversations about applied AI architecture, enterprise integrations, and customer delivery, reach me by email or on LinkedIn.</p>
         </div>
         <div className="flex flex-col items-start gap-4 md:col-span-5 md:items-end">
           <a className="contact-link" href="mailto:abhyudaysb@outlook.com"><Mail aria-hidden="true" size={18} /> abhyudaysb@outlook.com <ArrowUpRight aria-hidden="true" size={16} /></a>

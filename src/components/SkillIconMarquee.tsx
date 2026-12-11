@@ -23,7 +23,7 @@ const SkillIconMarquee = () => {
   const [paused, setPaused] = useState(false);
   return (
     <div className="tools-marquee" data-paused={paused}>
-      <div className="tools-heading"><p>Tools I work with</p><button type="button" className="marquee-toggle" onClick={() => setPaused((value) => !value)} aria-label={paused ? "Play skills marquee" : "Pause skills marquee"}>
+      <div className="tools-heading"><p>Implementation stack</p><button type="button" className="marquee-toggle" onClick={() => setPaused((value) => !value)} aria-label={paused ? "Play skills marquee" : "Pause skills marquee"}>
         {paused ? <Play size={14} aria-hidden="true" /> : <Pause size={14} aria-hidden="true" />}{paused ? "Play" : "Pause"}
       </button></div>
       <div className="tools-window">

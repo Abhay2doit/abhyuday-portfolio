@@ -1,0 +1,29 @@
+COMPANY LOGO CREDITS
+
+Enterpret
+Source: https://www.enterpret.com/
+Asset: https://cdn.prod.website-files.com/69e6b779dbc68d6b76294ae1/69e6b779dbc68d6b76294e61_Final%20icon%20256.png
+
+Observe.AI
+Source: https://www.observe.ai/
+Asset: https://cdn.prod.website-files.com/5caac3a8d636b7cfc2606d35/672980c279d42fdd90bff85c_OAI_FAVICON_2024.svg
+
+Unbxd (Netcore)
+Source: https://libraries.unbxdapi.com/marketplace/eula.pdf
+Asset: original embedded Unbxd logo JPEG extracted from the public document, without changing its image data.
+Display: CSS shows the original hexagonal symbol beside the company name.
+
+Bloomreach
+Source: https://documentation.bloomreach.com/
+Asset: https://documentation.bloomreach.com/apple-touch-icon.png?v=1fd612e85cb5
+
+LTI - historical mark
+Author: LTI / Larsen & Toubro Infotech
+Source: https://commons.wikimedia.org/wiki/File:LTI_Lets_solve.png
+Original source listed by Wikimedia: https://www.lntinfotech.com/wp-content/uploads/2017/06/LTI_Lets_solve.png
+License listed by Wikimedia: Creative Commons Attribution-ShareAlike 4.0 International
+License: https://creativecommons.org/licenses/by-sa/4.0/
+Asset: https://upload.wikimedia.org/wikipedia/commons/4/43/LTI_Lets_solve.png
+Changes: none; displayed at a smaller size using CSS.
+
+Company marks identify the employers listed in the portfolio.

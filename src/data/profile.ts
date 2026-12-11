@@ -7,7 +7,7 @@ export const profile = {
   linkedin: "https://www.linkedin.com/in/abhyuday-bhadauriya-softwareengineer/",
   github: "https://github.com/Abhay2doit",
   email: "abhyudaysb@outlook.com",
-  description: "Solutions Architect and forward-deployed engineer in Bengaluru, building applied AI solutions, enterprise integrations, and reusable delivery tooling.",
+  description: "Solutions Architect and forward-deployed engineer in Bengaluru, owning applied AI and enterprise integration architecture from customer discovery through implementation and production rollout.",
 };
 export const sitePath = (path = "/") => `${BASE_PATH}${path.startsWith("/") ? path : `/${path}`}`;
 export const siteUrl = (path = "/") => new URL(path.replace(/^\//, ""), SITE_URL).href;

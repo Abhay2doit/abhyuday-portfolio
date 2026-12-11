@@ -3,7 +3,7 @@ import { readFile, stat } from "node:fs/promises";
 import path from "node:path";
 import { gzipSync } from "node:zlib";
 import { runInNewContext } from "node:vm";
-import { pagePaths } from "../dist-ssr/entry-server.js";
+import { pagePaths, retiredProjectSlugs } from "../dist-ssr/entry-server.js";
 
 const base = "/abhyuday-portfolio";
 const origin = `https://abhay2doit.github.io${base}/`;
@@ -35,6 +35,14 @@ for (const route of pagePaths) {
   }
 }
 const home = await readFile("dist/index.html", "utf8");
+for (const slug of retiredProjectSlugs) {
+  const route = `/projects/${slug}/`;
+  assert(!pagePaths.includes(route), `Retired project is still published: ${slug}`);
+  for (const [label, content] of [["homepage", home], ["sitemap", sitemap], ["llms.txt", crawlerIndex]]) {
+    assert(!content.includes(route), `Retired project remains in ${label}: ${slug}`);
+  }
+  assert(!(await stat(path.join("dist", route, "index.html")).catch(() => null)), `Stale project HTML remains: ${slug}`);
+}
 const analytics = home.match(/<script id="production-analytics">([\s\S]*?)<\/script>/)?.[1];
 assert(analytics, "Missing production analytics initializer");
 for (const hostname of ["abhay2doit.github.io", "localhost", "127.0.0.1", "preview.lovable.app", "abhay2doit.github.io.example.com"]) {
