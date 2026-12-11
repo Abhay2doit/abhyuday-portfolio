@@ -11,7 +11,7 @@ const ReadingNotes = () => (
         <header className="reading-header">
           <p className="eyebrow">AI Corner</p>
           <h1>Reading notes.</h1>
-          <p className="reading-intro">Papers and articles on AI agents, with the ideas I want to carry into my work.</p>
+          <p className="reading-intro">Papers and articles on agent systems, with the design questions they raise for my engineering work.</p>
         </header>
         <AICornerNavigation active="reading" />
         <div className="reading-list">
@@ -28,20 +28,12 @@ const ReadingNotes = () => (
                 <h2 id={`${note.slug}-title`}>{note.title}</h2>
                 <p className="reading-summary">{note.summary}</p>
                 <section className="reading-takeaway" aria-labelledby={`${note.slug}-takeaway`}>
-                  <p className="eyebrow">What stayed with me</p>
+                  <p className="eyebrow">Design implication</p>
                   <h3 id={`${note.slug}-takeaway`}>{note.takeaway}</h3>
                   <p>{note.reflection}</p>
                 </section>
-                <figure className="reading-memory-flow">
-                  <figcaption className="detail-label">A way to think about it</figcaption>
-                  <ol>
-                    <li><span className="project-number">01</span><strong>Session history</strong><span>Keep the evidence available.</span></li>
-                    <li><span className="project-number">02</span><strong>Useful notes</strong><span>Select what may help again.</span></li>
-                    <li><span className="project-number">03</span><strong>Next session</strong><span>Load what the task needs.</span></li>
-                  </ol>
-                </figure>
                 <section className="reading-experiment" aria-labelledby={`${note.slug}-experiment`}>
-                  <h3 id={`${note.slug}-experiment`}>Experiment to try</h3>
+                  <h3 id={`${note.slug}-experiment`}>Proposed evaluation</h3>
                   <p>{note.experiment}</p>
                 </section>
               </div>

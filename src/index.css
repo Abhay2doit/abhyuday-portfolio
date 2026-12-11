@@ -267,6 +267,12 @@
 .project-story-copy .text-link { padding-bottom: .25rem; border-bottom: 1px solid hsl(var(--primary)); }
 .project-outcome { display: flex; flex-direction: column; gap: .4rem; margin-top: 1.4rem; padding-left: 1rem; border-left: 2px solid hsl(var(--primary)); font-size: 1rem; line-height: 1.7; }
 .project-outcome > span { color: hsl(var(--primary)); font-size: .8125rem; font-weight: 600; }
+.project-decision { margin-top: 1.25rem; border-block: 1px solid hsl(var(--border)); }
+.project-decision summary { position: relative; padding: .85rem 1.5rem .85rem 0; color: hsl(var(--foreground)); cursor: pointer; font-size: .9375rem; list-style: none; }
+.project-decision summary::-webkit-details-marker { display: none; }
+.project-decision summary::after { content: '+'; position: absolute; right: .25rem; color: hsl(var(--primary)); font-size: 1.2rem; line-height: 1.25; }
+.project-decision[open] summary::after { content: '−'; }
+.project-decision p { padding-bottom: 1rem; font-size: 1rem; line-height: 1.75; color: hsl(var(--muted-foreground)); }
 .project-scope { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 300px; padding-block: 1.5rem; }
 .scope-caption { color: hsl(var(--muted-foreground)); font-family: 'JetBrains Mono', monospace; font-size: .6875rem; }
 .scope-customer, .scope-core { position: relative; display: flex; gap: .65rem; align-items: center; justify-content: center; padding: 1rem; font-size: .875rem; }
@@ -291,6 +297,29 @@
 .scope-onboarding > span { display: block; margin-bottom: 1rem; color: hsl(var(--primary)); font-size: .75rem; }
 .scope-onboarding > div { display: flex; align-items: center; gap: .7rem; padding-block: .6rem; font-size: .875rem; border-top: 1px solid #e0e5f0; }
 .scope-onboarding i { width: 8px; height: 8px; background: #9cace0; border-radius: 1px; }
+
+/* Finite pipeline preview: two passes on entry, then static inspection. */
+.pipeline-preview { --flow-duration: 2.4s; }
+.pipeline-preview .project-scope { min-height: 0; padding-block: 1.5rem 1rem; }
+.pipeline-preview .scope-stem { height: 20px; }
+.pipeline-stages { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); width: 100%; padding-top: .25rem; }
+.pipeline-stages button { position: relative; display: flex; flex-direction: column; align-items: center; gap: .65rem; min-height: 76px; padding: .25rem 0; color: hsl(var(--muted-foreground)); font-size: .875rem; }
+.pipeline-node { display: grid; place-items: center; width: 32px; height: 32px; border: 1px solid #b7c5e8; border-radius: 50%; background: #f3f5fb; font-family: 'JetBrains Mono', monospace; color: hsl(var(--primary)); transition: background 180ms, color 180ms; }
+.pipeline-stages button[aria-pressed="true"] { color: hsl(var(--primary)); }
+.pipeline-stages button[aria-pressed="true"] .pipeline-node { background: hsl(var(--primary)); color: #fff; border-color: hsl(var(--primary)); box-shadow: 0 0 0 5px #e1e7fc; }
+.pipeline-stages button:hover .pipeline-node { border-color: hsl(var(--primary)); }
+.pipeline-track { position: absolute; left: 16.666%; right: 16.666%; top: 24px; height: 1px; background: #b7c5e8; }
+.pipeline-track i { position: absolute; top: -3px; width: 7px; height: 7px; border-radius: 50%; background: hsl(var(--primary)); opacity: 0; }
+.pipeline-preview[data-running="true"] .pipeline-track i { opacity: 1; animation: flow-packet var(--flow-duration) linear 2; }
+@keyframes flow-packet { from { left: 0; } to { left: 100%; } }
+.pipeline-detail { min-height: 112px; padding-top: 1rem; border-top: 1px solid #d5ddef; color: hsl(var(--muted-foreground)); font-size: .9375rem; line-height: 1.7; }
+.pipeline-detail strong { color: hsl(var(--foreground)); font-weight: 500; }
+.flow-hint { margin-top: .75rem; color: hsl(var(--muted-foreground)); font-size: .875rem; line-height: 1.6; }
+.pipeline-preview .flow-hint { margin-bottom: 1.25rem; }
+@media (prefers-reduced-motion: reduce) {
+  .pipeline-track i { display: none; }
+  .pipeline-node { transition: none; }
+}
 
 /* Keep the tools visible, name them, and let visitors stop the motion. */
 .tools-marquee { margin-top: 3rem; }

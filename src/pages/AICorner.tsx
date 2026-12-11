@@ -1,219 +1,96 @@
 import Navigation from "@/components/Navigation";
 import AICornerNavigation from "@/components/AICornerNavigation";
-import {
-  Brain,
-  CheckCircle2,
-  Code2,
-  Eye,
-  GitBranch,
-  Network,
-  ServerCog,
-  ShieldCheck,
-  Workflow,
-} from "lucide-react";
+import ContactSection from "@/components/ContactSection";
+import ProjectScope from "@/components/ProjectScope";
+import { sitePath } from "@/data/profile";
 
 type TileKey = "projects" | "workflows" | "ideas";
 
-const detailContent = {
+const content = {
   projects: {
-    eyebrow: "Project",
-    title: "Spatial MCP Command Surface",
-    summary:
-      "A graphical, voice-first command surface for running real-world tasks through MCP tools without exposing model, provider, or tool-server logic to the browser.",
-    bullets: [
-      "Constellation UI maps services like Calendar, Zomato, Uber, Maps, Email, and Payments as visible execution nodes.",
-      "Frontend stays gateway-only: task creation, approvals, app connections, and event updates flow through the backend boundary.",
-      "The interface favors calm command composition over chat, with structured prompts and connection/auth states.",
-      "Design language uses a restrained electric-green, white, and neon-orange palette that can later become theme-configurable.",
+    heading: "Applied AI architecture.",
+    intro: "Integration design from the MCP connections I’ve delivered.",
+    eyebrow: "Implemented integration",
+    title: "Support application connectors and custom MCPs in the same workflow.",
+    summary: "I built Nango-based connectors for monday.com and Microsoft Outlook Calendar, and added support for users to bring their own or niche MCP connections into dashboard workflows.",
+    points: [
+      { title: "Two connection paths", body: "The application connectors use Nango. User-provided MCP connections support other tools and services needed by the workflow." },
+      { title: "A shared workflow surface", body: "Both connection types are available within dashboard workflows. The design supports the application integrations and the ability to bring additional MCPs into the same working environment." },
+      { title: "Ownership through integration", body: "My work covered the application connectors and the support for custom connections in the dashboard, connecting the integration design to its use in a workflow." },
     ],
-    snapshotTitle: "Project architecture",
-    snapshotBadge: "gateway boundary",
-    nodes: [
-      { label: "Prompt UI", icon: Brain },
-      { label: "Gateway API", icon: ServerCog },
-      { label: "Spatial canvas", icon: Network },
-      { label: "MCP Host", icon: Code2 },
-      { label: "App services", icon: Workflow },
-      { label: "Task events", icon: GitBranch },
-    ],
-    diagram: `flowchart LR
-  User["Voice / Prompt UI"] --> Gateway["Backend Gateway"]
-  Gateway --> Canvas["Spatial Command Canvas"]
-  Canvas --> Gateway
-  Gateway --> Host["MCP Host"]
-  Host --> Apps["Connected App Services"]
-  Gateway --> Events["Task Events"]
-  Events --> Canvas`,
+    link: "/projects/mcp-connectors/",
+    linkLabel: "Read the MCP architecture case study",
   },
   workflows: {
-    eyebrow: "Workflow",
-    title: "Orchestration From Prompt To Tool Execution",
-    summary:
-      "The system is designed around a contract-first path where intent is planned, checked, executed, and streamed back as task state instead of loose frontend-side tool calls.",
-    bullets: [
-      "Planner decomposes user intent into explicit steps and required app/tool capabilities.",
-      "Decision engine handles routing, approvals, and safety checks before actions run.",
-      "Tool runner executes through isolated MCP clients so each service boundary remains clear.",
-      "Event streams keep the UI reactive without giving the browser direct access to MCP servers.",
+    heading: "Agent workflows.",
+    intro: "How I use an agent harness, reusable skills, and connectors in daily engineering.",
+    eyebrow: "Working approach",
+    title: "Make repeated work inspectable and reusable.",
+    summary: "Claude is part of my daily engineering workflow. I’ve built agent loops to replace manual processes, created skills for recurring procedures, and connected the tools and information those tasks depend on.",
+    points: [
+      { title: "Define a repeatable procedure", body: "I turn recurring manual workflows into loops I can rerun. The instructions need to describe the task clearly enough that I can inspect the result and refine the next iteration." },
+      { title: "Carry working instructions forward", body: "I create skills for repetitive tasks so a working procedure can be used again. This gives the workflow a reusable starting point across tasks." },
+      { title: "Keep source context available", body: "I use multiple connectors to bring the information and tools the work depends on into the workflow. I stay responsible for reviewing the result and deciding what happens next." },
     ],
-    snapshotTitle: "Execution flow",
-    snapshotBadge: "plan · check · run",
-    nodes: [
-      { label: "Prompt", icon: Brain },
-      { label: "Planner", icon: GitBranch },
-      { label: "Decision & approval", icon: ShieldCheck },
-      { label: "Tool runner", icon: Code2 },
-      { label: "MCP clients", icon: Network },
-      { label: "Event stream", icon: ServerCog },
-    ],
-    diagram: `flowchart LR
-  Prompt["User Intent"] --> Planner["Planner"]
-  Planner --> Decision["Decision Engine"]
-  Decision -->|approved| Runner["Tool Runner"]
-  Runner --> Clients["Isolated MCP Clients"]
-  Clients --> Services["App Services"]
-  Services --> Events["Task Events"]
-  Events --> Prompt`,
+    link: "/ai-corner/reading/",
+    linkLabel: "Read my notes on agent memory",
   },
   ideas: {
-    eyebrow: "Idea",
-    title: "Where This Could Go Next",
-    summary:
-      "The long-term direction is a personal operating layer: voice-first, app-aware, and visually inspectable enough that users can understand what the agent is about to do.",
-    bullets: [
-      "A dock for connected apps with visible health, auth, and permission states.",
-      "Reusable workflow cards for repeated tasks like travel planning, food ordering, calendar repair, and follow-ups.",
-      "A review mode that shows planned actions before execution, especially for purchases, messages, or scheduling.",
-      "A skills layer where new MCP tools can be added through contracts instead of redesigning the interface.",
+    heading: "Architecture questions.",
+    intro: "Questions I want to evaluate as I develop my agent workflows.",
+    eyebrow: "Open questions",
+    title: "What should an agent carry into the next task?",
+    summary: "I’m interested in retaining useful context across sessions. The design question is deciding what should persist, what needs its original evidence, and what should be checked against the source again.",
+    points: [
+      { title: "Which context remains useful?", body: "A decision or a working procedure may help across several tasks. I want to understand how to retain that context without accumulating every detail of the session." },
+      { title: "When should context be refreshed?", body: "Source systems and requirements change. I want to test how a workflow can identify an assumption that needs a fresh check before it influences the next action." },
+      { title: "How would I evaluate the design?", body: "Compare a fresh session with a session that has concise, source-linked memory. Look for repeated discovery, missed constraints, and stale assumptions before deciding whether the memory helps." },
     ],
-    snapshotTitle: "Future concept map",
-    snapshotBadge: "proposed direction",
-    nodes: [
-      { label: "Connected apps", icon: Network },
-      { label: "Workflow library", icon: Workflow },
-      { label: "Action preview", icon: Eye },
-      { label: "User review", icon: ShieldCheck },
-      { label: "Skills & tools", icon: Code2 },
-      { label: "Activity history", icon: GitBranch },
-    ],
-    diagram: `flowchart LR
-  Apps["Connected Apps"] --> Library["Reusable Workflows"]
-  Library --> Preview["Planned Action Preview"]
-  Preview --> Review["User Review"]
-  Review -->|approved| Tools["Skills & MCP Tools"]
-  Tools --> History["Visible Activity History"]
-  History --> Preview`,
+    link: "/ai-corner/reading/#components-of-agent-memory",
+    linkLabel: "Read the note behind these questions",
   },
 } satisfies Record<TileKey, {
-  eyebrow: string;
-  title: string;
-  summary: string;
-  bullets: string[];
-  snapshotTitle: string;
-  snapshotBadge: string;
-  nodes: Array<{ label: string; icon: typeof Brain }>;
-  diagram: string;
+  heading: string; intro: string; eyebrow: string; title: string; summary: string;
+  points: { title: string; body: string }[]; link: string; linkLabel: string;
 }>;
 
 const AICorner = ({ activeTile = "projects" }: { activeTile?: TileKey }) => {
-  const activeDetail = detailContent[activeTile];
-
+  const page = content[activeTile];
   return (
     <div className="min-h-screen bg-background">
       <Navigation />
       <main id="main-content">
-        <section className="py-16 md:py-24 relative overflow-hidden">
-          <div className="absolute inset-0 paper-texture pointer-events-none" />
-          <div className="container mx-auto px-4 md:px-8">
-            {/* Header */}
-            <div className="max-w-4xl mx-auto text-center mb-14">
-              <div className="inline-flex items-center gap-2 px-4 py-2 bg-white/80 border border-slate-200/80 rounded-full mb-6 backdrop-blur-xl">
-                <Brain className="w-4 h-4 text-primary" />
-                <span className="font-mono text-sm text-primary uppercase tracking-wider">
-                  AI Corner
-                </span>
+        <div className="container mx-auto px-4 py-16 md:px-8 md:py-24">
+          <header className="max-w-4xl mb-12">
+            <p className="eyebrow mb-4">AI Corner</p>
+            <h1 className="section-title">{page.heading}</h1>
+            <p className="mt-6 max-w-2xl text-lg leading-8 text-muted-foreground">{page.intro}</p>
+          </header>
+          <AICornerNavigation active={activeTile} />
+          <article className="ai-architecture-note mt-12">
+            <div>
+              <p className="eyebrow mb-4">{page.eyebrow}</p>
+              <h2 className="text-3xl font-medium tracking-tight leading-tight max-w-3xl">{page.title}</h2>
+              <p className="mt-6 text-lg leading-8 text-muted-foreground max-w-3xl">{page.summary}</p>
+              <div className="mt-8 max-w-3xl">
+                {page.points.map(point => (
+                  <section key={point.title} className="border-t border-border py-6">
+                    <h3 className="text-xl font-medium">{point.title}</h3>
+                    <p className="mt-3 text-base leading-7 text-muted-foreground">{point.body}</p>
+                  </section>
+                ))}
               </div>
-              <h1 className="font-display text-4xl md:text-7xl font-extrabold tracking-[-0.05em] mb-6 text-foreground">
-                {activeTile === "workflows" ? "Agent workflows" : activeTile === "ideas" ? "AI product ideas" : "AI projects & architecture"}
-              </h1>
-              <p className="text-muted-foreground text-lg leading-relaxed max-w-2xl mx-auto">
-                Projects I’m exploring, agent workflows, and notes from what I’m reading.
-              </p>
+              <a className="text-link mt-6" href={sitePath(page.link)}>{page.linkLabel}</a>
             </div>
-
-            <AICornerNavigation active={activeTile} />
-
-            {/* Detail Panel */}
-            <div className="mt-16 max-w-6xl mx-auto cloud-shell rounded-[2rem] overflow-hidden">
-              <div className="grid lg:grid-cols-12">
-                <div className="lg:col-span-5 p-6 md:p-8 border-b lg:border-b-0 lg:border-r border-border">
-                  <p className="font-mono text-xs uppercase tracking-widest text-primary mb-3">
-                    {activeDetail.eyebrow}
-                  </p>
-                  <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground mb-4">
-                    {activeDetail.title}
-                  </h2>
-                  <p className="text-muted-foreground leading-relaxed mb-6">
-                    {activeDetail.summary}
-                  </p>
-
-                  <div className="space-y-3">
-                    {activeDetail.bullets.map((bullet) => (
-                      <div key={bullet} className="flex gap-3 text-sm text-muted-foreground leading-relaxed">
-                        <CheckCircle2 className="w-5 h-5 text-primary shrink-0 mt-0.5" />
-                        <span>{bullet}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="lg:col-span-7 p-6 md:p-8 bg-muted/30">
-                  <div className="mb-6">
-                    <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground mb-3">
-                      {activeDetail.snapshotTitle}
-                    </p>
-                    <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
-                      {activeDetail.nodes.map((node, index) => {
-                        const Icon = node.icon;
-
-                        return (
-                          <div key={node.label} className="relative bg-white/65 border border-slate-200/80 rounded-2xl p-4 min-h-[92px]">
-                            <div className="flex items-center gap-3">
-                              <div className="w-9 h-9 bg-primary/10 flex items-center justify-center rounded-2xl">
-                                <Icon className="w-5 h-5 text-primary" />
-                              </div>
-                              <span className="font-display font-bold text-sm">{node.label}</span>
-                            </div>
-                            <p className="font-mono text-xs text-muted-foreground mt-3">
-                              step {String(index + 1).padStart(2, "0")}
-                            </p>
-                          </div>
-                        );
-                      })}
-                    </div>
-                  </div>
-
-                  <div>
-                    <div className="flex items-center justify-between gap-4 mb-3">
-                      <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
-                        Mermaid Diagram
-                      </p>
-                      <span className="font-mono text-xs text-primary rounded-full border border-slate-200/80 px-3 py-1 bg-white/65">
-                        {activeDetail.snapshotBadge}
-                      </span>
-                    </div>
-                    <pre className="overflow-x-auto rounded-2xl bg-slate-950 border border-slate-800 text-slate-100 p-4 text-xs leading-relaxed font-mono shadow-2xl">
-                      <code>{activeDetail.diagram}</code>
-                    </pre>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
+            {activeTile === "projects" && <figure className="project-evidence self-start">
+              <ProjectScope slug="mcp-connectors" />
+              <figcaption className="scope-caption">Application and custom connection paths</figcaption>
+            </figure>}
+          </article>
+        </div>
       </main>
+      <ContactSection />
     </div>
   );
 };
-
 export default AICorner;

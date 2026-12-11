@@ -2,9 +2,9 @@ import { BookOpen, Lightbulb, Sparkles, Workflow } from "lucide-react";
 import { sitePath } from "@/data/profile";
 
 const sections = [
-  { key: "projects", label: "Projects", path: "/ai-corner/", icon: Sparkles },
-  { key: "workflows", label: "Workflows", path: "/ai-corner/workflows/", icon: Workflow },
-  { key: "ideas", label: "Ideas", path: "/ai-corner/ideas/", icon: Lightbulb },
+  { key: "projects", label: "Integration design", path: "/ai-corner/", icon: Sparkles },
+  { key: "workflows", label: "Agent workflows", path: "/ai-corner/workflows/", icon: Workflow },
+  { key: "ideas", label: "Open questions", path: "/ai-corner/ideas/", icon: Lightbulb },
   { key: "reading", label: "Reading notes", path: "/ai-corner/reading/", icon: BookOpen },
 ] as const;
 

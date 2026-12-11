@@ -11,7 +11,7 @@ export const readingNotes = [
     url: "https://www.anthropic.com/research/components-of-agent-memory",
     summary: "Anthropic explores how agents retain knowledge between sessions through saved notes, searchable history, and other memory representations. It also describes dreaming: using time between tasks to check and reorganize memory.",
     takeaway: "Carry forward the context that helps the next task.",
-    reflection: "The part that interests me is deciding what is worth carrying into the next session. I want a small amount of useful context, with a way to find the evidence behind it.",
-    experiment: "For a recurring workflow, compare a fresh session with a short, source-linked memory. Does it avoid repeated discovery without carrying forward stale assumptions?",
+    reflection: "The design question for me is what remains useful across sessions. I want concise context tied to its evidence, with a way to revisit a decision when the source or the requirements change.",
+    experiment: "Compare a recurring workflow in a fresh session with the same workflow using concise, source-linked memory. Track repeated discovery, missed constraints, and stale assumptions to assess whether the memory improves the work.",
   },
 ] as const;

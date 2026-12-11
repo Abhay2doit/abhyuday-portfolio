@@ -7,8 +7,8 @@ const CustomerFirstSection = () => (
     <div data-reveal className="container mx-auto grid gap-8 px-4 md:grid-cols-12 md:gap-16 md:px-8">
       <div className="md:col-span-5">
         <p className="eyebrow mb-4">Customer success</p>
-        <h2 id="customer-first-title">Start with what the customer needs.</h2>
-        <p className="customer-first-copy">I start with the customer’s workflow and what they need to achieve. Then I work backwards into engineering: understand the problem, build and validate the solution, and help the customer put it to use.</p>
+        <h2 id="customer-first-title">Start with the customer’s operating reality.</h2>
+        <p className="customer-first-copy">The customer’s workflow, security restrictions, and delivery requirements are inputs to the architecture. I work backwards from what they need to achieve, agree on a feasible design, and stay responsible through implementation and rollout.</p>
       </div>
       <figure className="customer-first-quote md:col-span-7">
         <blockquote cite={quoteSource}>

@@ -22,7 +22,7 @@ npm run preview
 
 The build creates a browser bundle and a temporary React server-rendering bundle.
 `scripts/prerender.mjs` uses the same components and content data to write complete
-HTML for the homepage, seven case studies, and four AI Corner views. React
+HTML for the homepage, four architecture case studies, and four AI Corner views. React
 hydrates that content in the browser. The published site remains fully static;
 GitHub Pages does not need a Node server.
 
