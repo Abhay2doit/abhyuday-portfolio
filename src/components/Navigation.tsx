@@ -5,8 +5,8 @@ import { sitePath } from "@/data/profile";
 import BrandMark from "./BrandMark";
 
 const links = [
-  ["Work", "/#projects"],
   ["About", "/#customer-first"],
+  ["Work", "/#projects"],
   ["Experience", "/#experience"],
   ["AI Corner", "/ai-corner/"],
 ];

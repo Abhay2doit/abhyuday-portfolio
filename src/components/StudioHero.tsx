@@ -94,7 +94,7 @@ export default function StudioHero() {
           <canvas ref={canvas} role="img" aria-label="AB-01, a hovering white robot with a reflective visor" />
         </div>
         <Location />
-        <a className="studio-scroll" href="#projects">
+        <a className="studio-scroll" href="#customer-first">
           <ArrowDown size={16} strokeWidth={1.6} aria-hidden /> Scroll to explore
         </a>
       </div>

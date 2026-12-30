@@ -38,6 +38,9 @@ for (const route of pagePaths) {
   }
 }
 const home = await readFile("dist/index.html", "utf8");
+const aboutStart = home.indexOf('<section id="customer-first"');
+const workStart = home.indexOf('<section id="projects"');
+assert(aboutStart >= 0 && aboutStart < workStart, "About me must appear before Selected work");
 for (const slug of retiredProjectSlugs) {
   const route = `/projects/${slug}/`;
   assert(!pagePaths.includes(route), `Retired project is still published: ${slug}`);

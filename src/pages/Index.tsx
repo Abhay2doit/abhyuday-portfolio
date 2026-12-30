@@ -19,8 +19,8 @@ const Index = () => {
       <Navigation />
       <main id="main-content">
         <StudioHero />
-        <ProjectsSection />
         <CustomerFirstSection />
+        <ProjectsSection />
         <ExperienceSection />
         <ApproachSection />
         <ContactSection />
