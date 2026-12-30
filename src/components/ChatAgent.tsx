@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect } from "react";
 import { MessageCircle, Send, X, User, Bot, Settings, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { profile } from "@/data/profile";
 import { Input } from "@/components/ui/input";
 
 interface Message {
@@ -14,14 +15,16 @@ interface Message {
 const systemPrompt = `You are an AI assistant on Abhyuday Bhadauriya's portfolio website. Answer questions about him based on this information:
 
 Name: Abhyuday Bhadauriya
-Role: FDE Solution Architect at Enterpret
+Role: ${profile.role} at ${profile.company}
 Location: Bengaluru, India
+Clients across roles: ${profile.clients.join(", ")}
 Experience: 11+ years in software engineering, enterprise integrations, and applied AI
 Positioning: A hands-on individual contributor and technical leader who builds solutions, establishes delivery practices, and helps teams work independently.
 
 Work Experience:
-- Enterpret (Current) - Solutions Architect, Applied AI / Forward-Deployed Engineering: Owns enterprise customer delivery from discovery through rollout. Helps establish FDE practices through implementation standards, reusable tooling, technical documentation, and escalation processes. Builds skills, plugins, and agentic workflows with guardrails. Partners with Product, Engineering, and Customer Success to turn recurring customer needs into platform improvements.
-- Observe.AI - Integration Lead and Implementation Engineer: Built the integration team from scratch while remaining hands-on with engineering. Established documentation and delivery processes that helped the team become self-sustaining. Owned integration strategy and delivery for enterprise customers including DoorDash, SoFi, and Uber, and built internal automations.
+- ${profile.company} (Dec 2026 to present) - ${profile.role}
+- Enterpret (Mar 2026 to Dec 2026) - Forward-Deployed Engineer (FDE): Owned enterprise customer delivery from discovery through rollout. Helped establish FDE practices through implementation standards, reusable tooling, technical documentation, and escalation processes. Built skills, plugins, and agentic workflows with guardrails. Partnered with Product, Engineering, and Customer Success to turn recurring customer needs into platform improvements.
+- Observe.AI - Integration Lead and Implementation Engineer: Built the integration team from scratch while remaining hands-on with engineering. Established documentation and delivery processes that helped the team become self-sustaining. Owned integration strategy and delivery for enterprise customers and built internal automations.
 - Unbxd Inc / Bloomreach - Solution Engineer: Product search, e-commerce solutions, customer integrations, and troubleshooting
 - LTI - Software Engineer: Enterprise solutions
 

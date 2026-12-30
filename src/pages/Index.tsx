@@ -1,10 +1,10 @@
 import { useEffect } from "react";
 import { useReveal } from "@/hooks/use-reveal";
 import Navigation from "@/components/Navigation";
-import ParticleHeroSection from "@/components/ParticleHeroSection";
+import StudioHero from "@/components/StudioHero";
 import CustomerFirstSection from "@/components/CustomerFirstSection";
 import ExperienceSection from "@/components/ExperienceSection";
-import SkillsSection from "@/components/SkillsSection";
+import ApproachSection from "@/components/ApproachSection";
 import ProjectsSection from "@/components/ProjectsSection";
 import ContactSection from "@/components/ContactSection";
 
@@ -18,11 +18,11 @@ const Index = () => {
     <div className="min-h-screen bg-background">
       <Navigation />
       <main id="main-content">
-        <ParticleHeroSection />
+        <StudioHero />
         <ProjectsSection />
         <CustomerFirstSection />
         <ExperienceSection />
-        <SkillsSection />
+        <ApproachSection />
         <ContactSection />
       </main>
     </div>

@@ -23,7 +23,10 @@ for (const route of pagePaths) {
   const match = html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s);
   assert(match, `Missing structured data: ${route}`);
   const schema = JSON.parse(match[1]);
-  assert(schema["@graph"].some((item) => item["@type"] === "Person" && item.name === "Abhyuday Bhadauriya"));
+  const person = schema["@graph"].find(item => item["@type"] === "Person");
+  assert.equal(person?.name, "Abhyuday Bhadauriya");
+  assert.equal(person.jobTitle, "Customer Engineer, APAC");
+  assert.equal(person.worksFor.name, "Cresta");
   assert(sitemap.includes(`<loc>${canonical}</loc>`), `Page absent from sitemap: ${route}`);
   for (const [, href] of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
     if (!href.startsWith(base + "/")) continue;
@@ -66,10 +69,36 @@ assert(reading.includes("The components of agent memory"), "Reading note missing
 assert(reading.includes("https://www.anthropic.com/research/components-of-agent-memory"), "Missing reading source");
 assert(home.includes(`${base}/ai-corner/reading/`), "Reading notes must be discoverable from the homepage");
 
-const projectCount = pagePaths.filter((route) => route.startsWith("/projects/")).length;
-assert(home.includes(`aria-label="Show focus: ${String(projectCount).padStart(2, "0")}"`), "Particle count must match the current project list");
-for (const text of ["Enterpret", "Observe.AI", "Experience", "Claude", "Aug 2019", "Jul 2019", "Sep 2017", "github.com/Abhay2doit"]) assert(home.includes(text), `Missing public profile content: ${text}`);
+const projectRoutes = pagePaths.filter((route) => route.startsWith("/projects/"));
+assert.equal((home.match(/class="demo-art"/g) ?? []).length, projectRoutes.length, "Each case study needs a workflow preview");
+for (const label of ["Step Functions", "Zendesk", "Salesforce", "Snowflake", "Clean data", "Workspace", "SFTP", "S3", "Webhook", "S3 replication", "Nango", "Custom MCP"]) {
+  assert(home.includes(label), `Missing workflow detail: ${label}`);
+}
+assert(home.includes(`<sup>${String(projectRoutes.length).padStart(2, "0")}</sup>`), "Selected work count must match the current project list");
+for (const route of projectRoutes) {
+  assert(home.includes(`href="${base}${route}"`), `Missing homepage case study link for ${route}`);
+}
+for (const text of ["Enterpret", "Observe.AI", "Experience", "Aug 2019", "Jul 2019", "Sep 2017", "github.com/Abhay2doit"]) assert(home.includes(text), `Missing public profile content: ${text}`);
+const approach = home.match(/<section id="approach"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+assert(approach, "Missing Approach section");
+assert.doesNotMatch(approach, /bio-tools|\/icons\/|\bn8n\b|MySQL|MongoDB/i, "Keep the tool strip out of Approach");
+const quoteSource = "https://allaboutstevejobs.com/videos/keynotes/wwdc_1997_closing_chat";
+assert(approach.includes(`<blockquote cite="${quoteSource}">`), "Missing source for the customer experience quote");
+assert(approach.includes(`href="${quoteSource}"`), "Missing WWDC transcript link");
+for (const text of ["start with the customer experience", "Steve Jobs", "WWDC 1997"]) {
+  assert(approach.includes(text), `Missing quote or attribution in Approach: ${text}`);
+}
+const workflows = await readFile("dist/ai-corner/workflows/index.html", "utf8");
+for (const page of [home, workflows, crawlerIndex]) {
+  assert.doesNotMatch(page, /claude|openai|gemini|ollama|hugging[ -]?face/i, "Keep AI references provider-neutral");
+}
 assert(!home.includes("data-reveal-pending"), "Static content must be visible before JavaScript runs");
+const hero = home.match(/<section class="studio-hero"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+assert(hero?.includes("<canvas"), "Missing robot canvas");
+assert(!/<button\b|role="button"|tabindex=/i.test(hero), "The robot animates automatically without manual controls");
+for (const text of ["Cresta", "Customer Engineer, APAC", "Dec 2026 — Present", "Mar 2026 — Dec 2026"]) {
+  assert(home.includes(text), `Missing career update: ${text}`);
+}
 const rootPolicy = await readFile("hosting/hostname-root/robots.txt", "utf8");
 assert(rootPolicy.includes(`Sitemap: ${origin}sitemap.xml`), "Root policy must advertise the production sitemap");
 for (const agent of ["OAI-SearchBot", "Claude-SearchBot", "Claude-User"]) assert(rootPolicy.includes(`User-agent: ${agent}\nAllow: /`));
@@ -89,15 +118,21 @@ const entryFiles = (key, found = new Set()) => {
 };
 const mainFiles = entryFiles("index.html");
 const sceneFiles = entryFiles("ribbon-scene.html");
+const studioKey = "src/artwork/studio.ts";
+assert(manifest[studioKey]?.isDynamicEntry, "The robot should load on demand");
+const studioFiles = entryFiles(studioKey);
+assert(![...studioFiles].some((file) => mainFiles.has(file)), "Avoid loading Three.js in the homepage entry");
+assert((await stat("dist/artwork/ab-01.webp")).size > 1000, "Missing static robot render");
 assert(!mainFiles.has(manifest["ribbon-scene.html"].file), "3D scene must remain a separate entry");
 assert(!home.includes("<iframe"), "Initial HTML must use the static artwork without loading an iframe");
-for (const label of ["Forward-Deployed Engineer", "Context", "Focus", "Structure", "Validate", "Connect"]) {
-  assert(home.includes(label), `Missing static particle-story content: ${label}`);
+for (const label of ["Forward-Deployed Engineer (FDE)", "Applied AI", "View work", "/artwork/ab-01.webp", "Selected work", "About me", "Approach"]) {
+  assert(home.includes(label), `Missing static portfolio content: ${label}`);
 }
 assert((await readFile("dist/ribbon-scene.html", "utf8")).includes('name="robots" content="noindex, nofollow"'));
 const gzipBytes = async (files) => (await Promise.all([...files].map(async (file) => gzipSync(await readFile(path.join("dist", file))).length))).reduce((sum, size) => sum + size, 0);
-const mainBytes = await gzipBytes(mainFiles), sceneBytes = await gzipBytes(sceneFiles);
+const mainBytes = await gzipBytes(mainFiles), sceneBytes = await gzipBytes(sceneFiles), studioBytes = await gzipBytes(studioFiles);
 assert(mainBytes < 115 * 1024, "Homepage entry grew beyond its initial-JavaScript budget");
-assert(sceneBytes < 145 * 1024, "Deferred artwork grew beyond its JavaScript budget");
-console.log(`JavaScript gzip: homepage ${(mainBytes / 1024).toFixed(1)} KiB; deferred artwork ${(sceneBytes / 1024).toFixed(1)} KiB.`);
+assert(sceneBytes < 145 * 1024, "Ribbon grew beyond its JavaScript budget");
+assert(studioBytes < 145 * 1024, "Robot grew beyond its deferred JavaScript budget");
+console.log(`JavaScript gzip: homepage ${(mainBytes / 1024).toFixed(1)} KiB; robot ${(studioBytes / 1024).toFixed(1)} KiB; legacy ribbon ${(sceneBytes / 1024).toFixed(1)} KiB.`);
 console.log(`Validated ${pagePaths.length} static pages: profile text, links, canonical URLs, JSON-LD, sitemap, and 404 handling.`);

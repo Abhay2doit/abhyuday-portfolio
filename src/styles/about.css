@@ -1,0 +1,317 @@
+.bio-intro,
+.bio-career {
+  background: #f6f7f6;
+}
+
+.bio-split {
+  display: grid;
+  grid-template-columns: 1fr minmax(0, 2fr);
+  gap: clamp(2rem, 4vw, 5rem);
+}
+
+.bio-split h2 {
+  font-size: clamp(2rem, 3.7vw, 3.6rem);
+  letter-spacing: -.035em;
+  font-weight: 550;
+  line-height: 1.05;
+}
+
+.bio-intro,
+.bio-practice {
+  padding-block: clamp(4rem, 8vw, 8rem);
+}
+
+.bio-intro p {
+  font-size: clamp(1.65rem, 2.65vw, 2.8rem);
+  letter-spacing: -.043em;
+  line-height: 1.24;
+  font-weight: 500;
+  text-wrap: pretty;
+}
+
+.bio-clients {
+  margin-top: clamp(1.75rem, 3vw, 3rem);
+}
+
+.bio-clients h3 {
+  color: var(--ink-muted);
+  font-size: .94rem;
+  font-weight: 470;
+  letter-spacing: -.015em;
+}
+
+.bio-clients ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem clamp(1.25rem, 2.1vw, 2.25rem);
+  margin-top: .65rem;
+  font-size: clamp(1rem, 1.3vw, 1.25rem);
+  font-weight: 550;
+  line-height: 1.45;
+  letter-spacing: -.03em;
+}
+
+.bio-clients li {
+  white-space: nowrap;
+}
+
+.bio-career {
+  padding-bottom: clamp(3rem, 6vw, 6rem);
+}
+
+.bio-career ol {
+  border-bottom: 1px solid #d4d7d2;
+}
+
+.bio-career details {
+  --logo-size: 3rem;
+  --gap: 1.25rem;
+  border-top: 1px solid #d4d7d2;
+}
+
+.bio-career summary {
+  display: grid;
+  grid-template-columns: var(--logo-size) 1fr auto auto;
+  gap: var(--gap);
+  align-items: center;
+  cursor: pointer;
+  padding-block: 1.5rem;
+  list-style: none;
+}
+
+.bio-career summary::-webkit-details-marker { display: none; }
+
+.bio-logo {
+  display: grid;
+  place-items: center;
+  width: var(--logo-size);
+  height: var(--logo-size);
+  background: #fff;
+  border-radius: 12px;
+}
+
+.bio-logo img {
+  width: 75%;
+  height: 75%;
+  object-fit: contain;
+}
+
+.bio-logo img[src$="unbxd.jpg"] {
+  object-fit: cover;
+  object-position: left center;
+}
+
+.bio-role, .bio-period, .bio-credits {
+  color: #595c56;
+  font-size: .875rem;
+  letter-spacing: -.012em;
+}
+
+.bio-role strong {
+  display: block;
+  margin-bottom: .15rem;
+  font-size: 1.25rem;
+  font-weight: 570;
+  letter-spacing: -.035em;
+  line-height: 1.22;
+  color: var(--ink);
+}
+
+.bio-toggle {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: #e8eae6;
+}
+
+.bio-career summary:hover .bio-toggle,
+.bio-career details[open] .bio-toggle {
+  background: var(--lime);
+}
+
+.bio-career details[open] .bio-toggle svg {
+  transform: rotate(45deg);
+}
+
+.bio-career details p {
+  max-width: 65ch;
+  margin-left: calc(var(--logo-size) + var(--gap));
+  padding-bottom: 1.75rem;
+  line-height: 1.65;
+  color: #434740;
+}
+
+.bio-credits {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: .8rem;
+  text-decoration: underline;
+  text-underline-offset: .22em;
+}
+
+.bio-practice {
+  background: #fff;
+}
+
+.bio-practice p {
+  max-width: 55ch;
+  margin-top: 1em;
+  color: #565953;
+  font-size: clamp(1.1rem, 1.55vw, 1.45rem);
+  letter-spacing: -.025em;
+  line-height: 1.48;
+  text-wrap: pretty;
+}
+
+.bio-practice blockquote {
+  max-width: 36ch;
+  font-size: clamp(1.5rem, 2.3vw, 2.35rem);
+  font-weight: 500;
+  line-height: 1.22;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+
+.bio-practice figcaption {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: .55rem;
+  font-size: .94rem;
+  font-weight: 570;
+  letter-spacing: -.02em;
+}
+
+.bio-practice figcaption a {
+  color: var(--ink-muted);
+}
+
+.bio-notes, .bio-channels > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.75rem;
+  margin-top: 1rem;
+}
+
+.bio-practice a,
+.bio-channels a,
+.bio-colophon a {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  min-height: 44px;
+  font-weight: 500;
+  letter-spacing: -.02em;
+}
+
+.bio-practice a:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--lime);
+  text-decoration-thickness: .2em;
+  text-underline-offset: .25em;
+}
+
+.bio-contact {
+  background: var(--ink);
+  color: white;
+}
+
+.bio-contact :focus-visible {
+  outline-color: var(--lime);
+}
+
+.bio-reach, .bio-colophon {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2rem;
+}
+
+.bio-reach {
+  padding-block: clamp(4rem, 9vw, 9rem);
+}
+
+.bio-reach h2 a {
+  display: flex;
+  align-items: center;
+  gap: .23em;
+  font-size: min(10.35vw, 10.5rem);
+  font-weight: 500;
+  letter-spacing: -.042em;
+  line-height: 1;
+}
+
+.bio-reach h2 span {
+  display: grid;
+  place-items: center;
+  width: .78em;
+  height: .78em;
+  background: var(--lime);
+  color: var(--ink);
+  border-radius: 50%;
+}
+
+.bio-reach h2 svg {
+  width: 75%;
+  height: 75%;
+}
+
+.bio-reach h2 a:hover span {
+  transform: rotate(45deg);
+}
+
+.bio-channels {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  overflow-wrap: anywhere;
+}
+
+.bio-channels > a {
+  font-size: clamp(1rem, 1.5vw, 1.35rem);
+}
+
+.bio-channels > div svg, .bio-channels a:hover, .bio-colophon a:hover {
+  color: var(--lime);
+}
+
+.bio-colophon {
+  border-top: 1px solid #3c3d3b;
+  padding-block: 1.4rem max(1.4rem, env(safe-area-inset-bottom));
+  color: #bec1bc;
+  font-size: .875rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .bio-toggle, .bio-toggle svg, .bio-reach h2 span {
+    transition: transform 220ms ease, background-color 180ms ease;
+  }
+}
+
+@media (max-width: 56rem) {
+  .bio-split { grid-template-columns: minmax(0, 1fr); }
+  .bio-reach {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .bio-reach h2 a { font-size: 16vw; }
+}
+
+@media (max-width: 40rem) {
+  .bio-career details { --logo-size: 2.5rem; --gap: .75rem; }
+  .bio-career summary {
+    grid-template-columns: var(--logo-size) 1fr auto;
+    row-gap: .35rem;
+    align-items: start;
+  }
+  .bio-period { grid-column: 2; }
+  .bio-toggle { grid-area: 1 / 3; }
+  .bio-colophon {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: .4rem;
+  }
+}

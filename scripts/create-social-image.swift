@@ -19,7 +19,7 @@ func text(_ value: String, _ size: CGFloat, _ weight: NSFont.Weight, _ color: NS
 }
 text("Abhyuday Bhadauriya", 30, .semibold, accent, NSRect(x: 72, y: 456, width: 1056, height: 50))
 text("Applied AI.\nEngineering that delivers.", 65, .semibold, ink, NSRect(x: 72, y: 218, width: 1056, height: 190))
-text("Solutions Architect · Forward-Deployed Engineering", 27, .regular, ink, NSRect(x: 72, y: 130, width: 1056, height: 50))
+text("Customer Engineer, APAC · Cresta", 27, .regular, ink, NSRect(x: 72, y: 130, width: 1056, height: 50))
 text("Bengaluru, India", 23, .regular, accent, NSRect(x: 72, y: 62, width: 1056, height: 40))
 NSGraphicsContext.restoreGraphicsState()
 try bitmap.representation(using: .png, properties: [:])!.write(to: URL(fileURLWithPath: "public/social-card.png"))

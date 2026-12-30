@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Download } from "lucide-react";
-import { sitePath } from "@/data/profile";
+import { profile, sitePath } from "@/data/profile";
 import { projects } from "@/data/projects";
 import { PARTICLE_COUNT, barShape, lineShape, mixParticleColor, morphPoint, networkShape, noise, resamplePoints } from "@/artwork/particle-shapes.mjs";
 
@@ -234,11 +234,11 @@ const ParticleHeroSection = () => {
         <img className="particle-scenery" src={sitePath("/artwork/cloud-lake.jpg")} width="1672" height="941" alt="" aria-hidden="true" loading="eager" decoding="async" />
         <div className="container particle-layout mx-auto px-4 md:px-8">
           <div className="particle-intro">
-            <p className="hero-role">Forward-Deployed Engineer <span>/ Solutions Architect</span></p>
+            <p className="hero-role">{profile.role}</p>
             <h1 id="intro-title">Design the system.<br /><span>Own the delivery.</span></h1>
-            <p className="particle-bio">I’m Abhyuday, a solutions architect working across applied AI and enterprise integrations. I own the path from customer discovery and architecture decisions to implementation, validation, and rollout.</p>
+            <p className="particle-bio">I’m Abhyuday, a customer engineer working across applied AI and enterprise integrations. I own the path from customer discovery and architecture decisions to implementation, validation, and rollout.</p>
             <div className="hero-actions"><a className="action-link" href="#projects">Explore the architecture</a><a className="text-link" href={sitePath("/Abhyuday_Bhadauriya_Resume.pdf")} download><Download size={16} aria-hidden="true" /> Résumé</a></div>
-            <p className="hero-location">At <strong>Enterpret</strong><span aria-hidden="true">·</span>Bengaluru, India</p>
+            <p className="hero-location">At <strong>{profile.company}</strong><span aria-hidden="true">·</span>Bengaluru, India</p>
           </div>
           <div className="particle-visual">
             <div className="particle-visual-heading"><span>Context, taking shape</span><button type="button" onClick={() => { quietRef.current = !quiet; setQuiet(!quiet); wake.current(); }} aria-pressed={!quiet}>{quiet ? "Motion off" : "Motion on"}</button></div>

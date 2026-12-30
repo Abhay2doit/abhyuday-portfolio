@@ -24,7 +24,7 @@ const CaseStudy = () => {
             <p className="mt-7 max-w-3xl text-lg leading-8 text-muted-foreground">{project.problem}</p>
           </header>
           <figure className="work-figure my-12 md:my-16">
-            <figcaption className="eyebrow mb-6">System scope</figcaption>
+            <figcaption className="eyebrow mb-6">{slug === "self-serve-connectors" ? "Sample integration workflow" : "System scope"}</figcaption>
             <div className="case-study-scope">
               <div className="project-evidence"><ProjectScope slug={project.slug} /></div>
               <ol className="work-flow">
