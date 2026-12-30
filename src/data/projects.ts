@@ -38,7 +38,7 @@ export const projects: Project[] = [
   {
     number: "02",
     slug: "self-serve-connectors",
-    flow: ["Application connection", "Reusable integration logic", "Application-specific connector", "Self-serve setup"],
+    flow: ["Ingest Zendesk tickets, Salesforce accounts and Snowflake events", "Remove duplicate records within each dataset", "Load the clean datasets into a workspace", "Export via SFTP, S3 or webhook"],
     context: "Integration architecture · Reusable connections",
     title: "Connection architecture for self-serve integrations",
     problem: "Customers needed self-serve data connections across applications with different integration requirements. Shared connection logic needed to remain reusable as more connectors were added.",
@@ -51,6 +51,10 @@ export const projects: Project[] = [
         title: "Deliver across different source systems",
         body: "I built the self-serve data connectors for the following applications and sources:",
         items: ["Decagon", "Google Play Store", "Intercom", "Qualtrics", "Salesforce", "Snowflake", "Zendesk"],
+      },
+      {
+        title: "Follow a sample record through the pipeline",
+        body: "In this example, a Salesforce account arrives twice with the same ID. The pipeline keeps one copy, then loads the account into the workspace alongside Zendesk tickets and Snowflake events. From there, an export can deliver a file over SFTP, write to an S3 bucket or send a webhook to another app.",
       },
       {
         title: "Define the boundary for reuse",

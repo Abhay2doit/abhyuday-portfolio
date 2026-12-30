@@ -1,42 +1,78 @@
-import { useState } from "react";
-import { FileText, Menu, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
 import { useLocation } from "react-router-dom";
 import { sitePath } from "@/data/profile";
 import BrandMark from "./BrandMark";
 
-const navLinks = [
-  { href: "/#projects", label: "Work" },
-  { href: "/#experience", label: "Experience" },
-  { href: "/#skills", label: "Approach" },
-  { href: "/ai-corner/", label: "AI Corner" },
-  { href: "/#contact", label: "Contact" },
+const links = [
+  ["Work", "/#projects"],
+  ["About", "/#customer-first"],
+  ["Experience", "/#experience"],
+  ["AI Corner", "/ai-corner/"],
 ];
 
 const Navigation = () => {
-  const [isOpen, setIsOpen] = useState(false);
-  const location = useLocation();
-  const handleNavClick = (event: React.MouseEvent<HTMLAnchorElement>, href: string) => {
-    setIsOpen(false);
-    if (location.pathname === "/" && href.startsWith("/#") && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
-      event.preventDefault();
-      const hash = href.slice(1);
-      window.history.pushState(null, "", sitePath(href));
-      window.setTimeout(() => document.querySelector(hash)?.scrollIntoView({ behavior: "smooth" }), 50);
-    }
-  };
-  const resumeUrl = sitePath("/Abhyuday_Bhadauriya_Resume.pdf");
-  const links = (mobile = false) => navLinks.map((link) => (
-    <a key={link.label} href={sitePath(link.href)} onClick={(event) => handleNavClick(event, link.href)} className={mobile ? "nav-link nav-link-mobile" : "nav-link"}>{link.label}</a>
-  ));
+  const [open, setOpen] = useState(false);
+  const [raised, setRaised] = useState(false);
+  const button = useRef<HTMLButtonElement>(null);
+  const home = useLocation().pathname === "/";
+  useEffect(() => {
+    const scroll = () => setRaised(window.scrollY > 12);
+    scroll();
+    window.addEventListener("scroll", scroll, { passive: true });
+    return () => window.removeEventListener("scroll", scroll);
+  }, []);
+  const href = (path: string) => (home && path.startsWith("/#") ? path.slice(1) : sitePath(path));
   return (
-    <header className="site-header">
-      <a className="skip-link" href="#main-content">Skip to content</a>
-      <nav className="container mx-auto flex min-h-[4.5rem] items-center justify-between gap-4 px-4 md:px-8" aria-label="Main navigation">
-        <a href={sitePath()} className="brand-link" aria-label="Abhyuday Bhadauriya, home"><BrandMark className="brand-mark" /><span>Abhyuday<span className="brand-surname"> Bhadauriya</span></span></a>
-        <div className="hidden items-center gap-1 lg:flex">{links()}<a className="nav-resume" href={resumeUrl} download><FileText aria-hidden="true" size={15} /> Résumé</a></div>
-        <button type="button" onClick={() => setIsOpen((open) => !open)} className="menu-toggle lg:hidden" aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"} aria-expanded={isOpen} aria-controls="mobile-navigation">{isOpen ? <X aria-hidden="true" size={21} /> : <Menu aria-hidden="true" size={21} />}</button>
+    <header
+      className="masthead"
+      data-open={open}
+      data-raised={raised}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false);
+      }}
+      onKeyDown={(e) => {
+        if (open && e.key === "Escape") {
+          setOpen(false);
+          button.current?.focus();
+        }
+      }}
+    >
+      <a className="skip-link" href="#main-content">
+        Skip to content
+      </a>
+      <nav className="container mx-auto" aria-label="Main navigation">
+        <a
+          className="brand"
+          href={home ? "#main-content" : sitePath()}
+          aria-label="Abhyuday Bhadauriya, home"
+          onClick={() => setOpen(false)}
+        >
+          <BrandMark />
+        </a>
+        <div className="nav-cta">
+          <a className="button-dark" href={href("/#contact")} onClick={() => setOpen(false)}>
+            Let’s talk <ArrowUpRight size={17} aria-hidden />
+          </a>
+          <button
+            ref={button}
+            type="button"
+            onClick={() => setOpen(!open)}
+            aria-expanded={open}
+            aria-controls="portfolio-nav"
+            aria-label={open ? "Close navigation menu" : "Open navigation menu"}
+          >
+            {open ? <X aria-hidden /> : <Menu aria-hidden />}
+          </button>
+        </div>
+        <div className="nav-links" id="portfolio-nav">
+          {links.map(([label, path]) => (
+            <a key={label} href={href(path)} onClick={() => setOpen(false)}>
+              {label}
+            </a>
+          ))}
+        </div>
       </nav>
-      {isOpen && <div id="mobile-navigation" className="mobile-navigation lg:hidden"><div className="container mx-auto flex flex-col px-4 pb-4 md:px-8">{links(true)}<a className="nav-link nav-link-mobile" href={resumeUrl} download><FileText aria-hidden="true" size={16} /> Download résumé</a></div></div>}
     </header>
   );
 };

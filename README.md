@@ -45,10 +45,9 @@ before publishing changes to `main`.
   takeaways, and clearly labeled proposed experiments.
 - `src/lib/discovery.ts`: generates the optional crawler link index from the
   same project data and published routes used by the site.
-- `src/components/ExperienceSection.tsx`: work history. Dates follow LinkedIn;
-  the February–April 2024 Observe.AI role overlap is intentional.
-- `src/components/SkillsSection.tsx`: engineering background and daily work with
-  Claude, agent loops, reusable skills, and connectors, based on the owner's account.
+- `src/components/ExperienceSection.tsx`: work history. The February–April 2024 Observe.AI role overlap is intentional.
+- `src/components/CustomerFirstSection.tsx` and `src/components/ApproachSection.tsx`:
+  engineering outcomes, self-serve integrations and the sourced Steve Jobs quote.
 - `src/lib/seo.ts`: page metadata, published paths, and structured data.
 - `public/social-card.png`: original portfolio social preview. Its optional
   macOS drawing helper is `scripts/create-social-image.swift`.
@@ -58,28 +57,29 @@ no unsupported metrics or customer claims should be added.
 
 ## Visual theme and motion
 
-The review branch uses a pure white background and blue emphasis for Applied AI.
-The original abstract artwork is in `public/abstract-connections.png`; its
-generation prompt is saved in `assets/abstract-connections.prompt.txt`.
-The hero's Three.js renderer lives in a separate `ribbon-scene.html` document and
-build entry. It is requested after the page load, at idle, and only when the
-artwork and page are visible. Readiness timeouts pause in a hidden tab.
-Three.js is the only added runtime package; there are no
-model, texture, or HDR downloads. Geometry and studio lighting are procedural.
-The sculpture stays still while a blue material band makes two 2.2-second circuits,
-then rendering stops until a resize. There are no playback controls.
+The homepage pairs a locally hosted variable Inter font with a real-time
+Three.js model. The monogram on the robot matches the navigation mark.
+Scrolling through the introduction separates the components in stages.
+Scrolling back up reverses the movement. The neon lime robot floats and
+blinks automatically. It has no controls and leaves pointer gestures to the
+browser. Reduced motion skips the pinned sequence and keeps the model still.
+The renderer stops when the canvas is offscreen or the document is hidden.
 
-`RibbonArtwork.tsx` always renders the original static image. It reveals the
-embedded canvas only after a successful first frame, validates messages by
-origin and frame identity, and restores the image on renderer failure or timeout.
-Reduced-motion, data-saving, and 2G connections keep the static image without
-requesting the 3D document. The host page has no Three.js import.
+- `src/components/StudioHero.tsx` loads the renderer after hydration. It keeps a
+  static render at `public/artwork/ab-01.webp` visible if WebGL 2 is unavailable.
+- `src/artwork/robot.ts` builds the geometry and components.
+- `src/artwork/studio-lights.ts` provides the surface and display shaders.
+- `src/artwork/studio.ts` controls rendering, automatic motion and scroll progress.
+- `src/components/ProjectsSection.tsx` coordinates the four local workflow
+  demos drawn in `WorkflowDemos.tsx`, `ConnectorDemo.tsx` and `EnterpriseDemo.tsx`. Each demo
+  plays once when it enters view, unless reduced motion is enabled. Use
+  the playback controls or select a stage to inspect the example. The
+  illustrations use no customer data or live service connections.
 
-The static check verifies separate entry graphs and gzip JavaScript budgets:
-115 KiB for the homepage and 145 KiB for the deferred scene. These are transfer
-budgets, not a guarantee of identical load times on every device.
-Offscreen content reveals progressively with IntersectionObserver; the initial
-server-rendered content stays visible without JavaScript.
+The static check enforces gzip budgets of 115 KiB for the homepage and
+145 KiB each for the deferred robot and the separate legacy ribbon demo.
+Offscreen content reveals progressively while pre-rendered text and links
+remain visible without JavaScript.
 
 ## Crawlers and discovery
 

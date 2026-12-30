@@ -7,9 +7,9 @@ export const metadataFor = (path: string) => {
   const project = projects.find((item) => path === `/projects/${item.slug}/`);
   if (project) return { title: `${project.title} | ${profile.name}`, description: `${project.problem} ${project.outcome}`, type: "article" };
   const pages: Record<string, { title: string; description: string }> = {
-    "/": { title: `${profile.name} | Solutions Architecture, Applied AI & FDE`, description: profile.description },
+    "/": { title: `${profile.name} | Customer Engineering & Applied AI`, description: profile.description },
     "/ai-corner/": { title: `Applied AI Integration Architecture | ${profile.name}`, description: "MCP integration design: Nango-based application connectors and user-provided MCP connections in dashboard workflows." },
-    "/ai-corner/workflows/": { title: `Agent Workflows & Engineering Practice | ${profile.name}`, description: "Daily engineering with Claude in an agent harness, repeatable loops, reusable skills, and connected source context." },
+    "/ai-corner/workflows/": { title: `How I Use AI | ${profile.name}`, description: "How I use AI to automate repetitive engineering tasks, connect source data and check the results with my team." },
     "/ai-corner/ideas/": { title: `Agent Architecture Questions | ${profile.name}`, description: "Open design questions about useful cross-session context, source evidence, and evaluating agent memory." },
     "/ai-corner/reading/": { title: `AI Systems Reading Notes | ${profile.name}`, description: "Papers and articles on agent systems, with design implications and proposed evaluations for memory and context." },
   };
@@ -19,9 +19,9 @@ export const structuredDataFor = (path: string) => {
   const personId = `${SITE_URL}#person`;
   const person = {
     "@type": "Person", "@id": personId, name: profile.name, url: SITE_URL,
-    jobTitle: "Solutions Architect, Applied AI and Forward-Deployed Engineering",
+    jobTitle: profile.role,
     description: profile.description,
-    worksFor: { "@type": "Organization", name: "Enterpret", url: "https://www.enterpret.com/" },
+    worksFor: { "@type": "Organization", name: profile.company, url: "https://cresta.com/" },
     address: { "@type": "PostalAddress", addressLocality: "Bengaluru", addressRegion: "Karnataka", addressCountry: "IN" },
     sameAs: [profile.linkedin, profile.github],
     knowsAbout: ["Applied AI", "Forward-deployed engineering", "Enterprise integration architecture", "AWS data pipelines", "MCP integrations", "Solution architecture"],

@@ -1,29 +1,32 @@
-import { ArrowUpRight, Mail, Phone } from "lucide-react";
-import { profile, sitePath } from "@/data/profile";
+import { ArrowUp, ArrowUpRight } from "lucide-react";
+import { profile } from "@/data/profile";
 
 const ContactSection = () => (
-  <section id="contact" className="contact-section section-space anchor-section border-t border-border" aria-labelledby="contact-title">
-    <img className="contact-art" src={sitePath("/abstract-connections.png")} width="512" height="512" alt="" aria-hidden="true" loading="lazy" />
-    <div className="container relative mx-auto px-4 md:px-8">
-      <p className="eyebrow mb-4">Contact</p>
-      <div data-reveal className="grid gap-8 md:grid-cols-12 md:items-end">
-        <div className="md:col-span-7">
-          <h2 id="contact-title" className="section-title">Let’s work through the system.</h2>
-          <p className="mt-5 max-w-xl text-base leading-7 text-muted-foreground">For conversations about applied AI architecture, enterprise integrations, and customer delivery, reach me by email or on LinkedIn.</p>
-        </div>
-        <div className="flex flex-col items-start gap-4 md:col-span-5 md:items-end">
-          <a className="contact-link" href="mailto:abhyudaysb@outlook.com"><Mail aria-hidden="true" size={18} /> abhyudaysb@outlook.com <ArrowUpRight aria-hidden="true" size={16} /></a>
-          <a className="contact-link" href="tel:+919770324776"><Phone aria-hidden="true" size={18} /> +91 9770324776 <ArrowUpRight aria-hidden="true" size={16} /></a>
-          <a className="contact-link" href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn <ArrowUpRight aria-hidden="true" size={16} /></a>
-          <a className="contact-link" href={profile.github} target="_blank" rel="noopener noreferrer">GitHub <ArrowUpRight aria-hidden="true" size={16} /></a>
+  <footer id="contact" className="bio-contact anchor-section" aria-labelledby="contact-title">
+    <div className="container mx-auto">
+      <div className="bio-reach" data-reveal>
+        <h2 id="contact-title">
+          <a href={`mailto:${profile.email}`}>
+            Let’s talk
+            <span><ArrowUpRight strokeWidth={1.5} aria-hidden="true" /></span>
+          </a>
+        </h2>
+        <div className="bio-channels">
+          <a href={`mailto:${profile.email}`}>{profile.email}</a>
+          <a href="tel:+919770324776">+91 97703 24776</a>
+          <div>
+            <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn <ArrowUpRight aria-hidden="true" size={16} /></a>
+            <a href={profile.github} target="_blank" rel="noopener noreferrer">GitHub <ArrowUpRight aria-hidden="true" size={16} /></a>
+          </div>
         </div>
       </div>
-      <footer className="mt-16 flex flex-col gap-2 border-t border-border pt-5 text-xs text-muted-foreground sm:flex-row sm:justify-between">
-        <p>© {new Date().getFullYear()} Abhyuday Bhadauriya</p>
-        <p>Bengaluru, India</p>
-      </footer>
+      <div className="bio-colophon">
+        <p>© {new Date().getFullYear()} {profile.name}</p>
+        <p>{profile.location}</p>
+        <a href="#main-content">Back to top <ArrowUp size={16} aria-hidden="true" /></a>
+      </div>
     </div>
-  </section>
+  </footer>
 );
 
 export default ContactSection;

@@ -3,7 +3,7 @@ import { sitePath } from "@/data/profile";
 
 const sections = [
   { key: "projects", label: "Integration design", path: "/ai-corner/", icon: Sparkles },
-  { key: "workflows", label: "Agent workflows", path: "/ai-corner/workflows/", icon: Workflow },
+  { key: "workflows", label: "How I use AI", path: "/ai-corner/workflows/", icon: Workflow },
   { key: "ideas", label: "Open questions", path: "/ai-corner/ideas/", icon: Lightbulb },
   { key: "reading", label: "Reading notes", path: "/ai-corner/reading/", icon: BookOpen },
 ] as const;

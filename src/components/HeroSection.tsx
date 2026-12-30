@@ -1,5 +1,5 @@
 import { Download } from "lucide-react";
-import { sitePath } from "@/data/profile";
+import { profile, sitePath } from "@/data/profile";
 import DeliveryLoop from "@/components/DeliveryLoop";
 
 const HeroSection = () => (
@@ -7,7 +7,7 @@ const HeroSection = () => (
     <div className="container mx-auto px-4 md:px-8">
       <div className="hero-grid">
         <div className="hero-copy">
-          <p className="hero-role hero-enter hero-enter-1">Forward-Deployed Engineer <span>/ Solutions Architect</span></p>
+          <p className="hero-role hero-enter hero-enter-1">{profile.role}</p>
           <h1 id="intro-title" className="hero-title hero-enter hero-enter-2">
             I build AI systems.<br /><span>With customers.</span><br />Through to rollout.
           </h1>
@@ -18,7 +18,7 @@ const HeroSection = () => (
             <a className="action-link" href="#projects">View selected work</a>
             <a className="text-link" href={sitePath("/Abhyuday_Bhadauriya_Resume.pdf")} download><Download aria-hidden="true" size={16} /> Download résumé</a>
           </div>
-          <p className="hero-location hero-enter hero-enter-4">Currently at <strong>Enterpret</strong><span aria-hidden="true">·</span>Bengaluru, India</p>
+          <p className="hero-location hero-enter hero-enter-4">Currently at <strong>{profile.company}</strong><span aria-hidden="true">·</span>Bengaluru, India</p>
         </div>
         <div className="hero-aside hero-enter hero-enter-3"><DeliveryLoop /></div>
       </div>
