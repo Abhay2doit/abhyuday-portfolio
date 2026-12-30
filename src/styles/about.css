@@ -56,7 +56,7 @@
 }
 
 .bio-career {
-  padding-bottom: clamp(3rem, 6vw, 6rem);
+  padding-block: clamp(3rem, 6vw, 6rem);
 }
 
 .bio-career ol {
